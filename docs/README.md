@@ -6,5 +6,6 @@
   - [ADR-0001](adr/0001-organize-the-repository-as-a-pnpm-and-turborepo-monorepo.md): organize the repository as a pnpm and Turborepo monorepo
   - [ADR-0002](adr/0002-keep-the-extension-in-plain-javascript-with-no-build-step.md): keep the extension in plain JavaScript with no build step
   - [ADR-0003](adr/0003-cut-releases-in-github-actions-and-publish-only-from-release-tags.md): cut releases in GitHub Actions and publish only from release tags
+  - [ADR-0004](adr/0004-license-skolto-under-mit.md): license skolto under MIT
 
 New decisions: `adr new "Title"` from the repository root.

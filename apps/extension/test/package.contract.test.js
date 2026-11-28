@@ -88,3 +88,16 @@ test('a package missing a script or stylesheet a page loads fails', () => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /popup\/popup\.html loads popup\/popup\.css/);
 });
+
+test('the packed zip carries the MIT license, which must travel with every copy', () => {
+  const dir = packedExtension();
+  const license = path.join(dir, 'LICENSE');
+  assert.ok(fs.existsSync(license), 'LICENSE is not in the zip');
+  assert.equal(fs.readFileSync(license, 'utf8'), fs.readFileSync(path.join(root, 'LICENSE'), 'utf8'));
+});
+
+test('every package declares the license the repository is under', () => {
+  for (const file of ['package.json', 'apps/extension/package.json', 'apps/web/package.json']) {
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).license, 'MIT', file);
+  }
+});

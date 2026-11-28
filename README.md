@@ -11,6 +11,7 @@ right from your browser toolbar.
 ![Version](https://img.shields.io/github/package-json/v/Datolab/skolto?label=version)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
 ![No build step](https://img.shields.io/badge/build-none%20needed-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 [skolto.app](https://skolto.app) · Built by [Herson Cruz](https://hersoncruz.com) at [Datolab](https://datolab.com)
 
@@ -119,6 +120,14 @@ Commits follow Conventional Commits, and releases are cut from GitHub Actions. S
 - [ ] OP account age and karma filter
 - [ ] Desktop notifications for new matches, and CSV export
 - [ ] Inline filter bar on reddit.com listing pages
+
+## 📄 License
+
+[MIT](LICENSE) © Datolab LLC. You may fork, modify and republish the code, as long as you keep the
+copyright and license notice.
+
+The license covers the code, not the name. If you publish a fork, please give it a different name
+and icon so nobody mistakes it for skolto.
 
 ---
 
