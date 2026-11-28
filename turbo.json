@@ -2,8 +2,12 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
     },
     "lint": {
       "outputs": []
@@ -19,7 +23,8 @@
         "$TURBO_ROOT$/.release-it.json",
         "$TURBO_ROOT$/commitlint.config.js",
         "$TURBO_ROOT$/scripts/**",
-        "$TURBO_ROOT$/.github/workflows/**"
+        "$TURBO_ROOT$/.github/workflows/**",
+        "$TURBO_ROOT$/marketing/chrome_store/*.png"
       ]
     },
     "dev": {

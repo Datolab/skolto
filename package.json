@@ -18,6 +18,7 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{js,json,md,yml,html,css}\"",
     "pack": "pnpm --filter @skolto/extension pack",
+    "graphics": "node marketing/chrome_store/render.mjs",
     "prepare": "husky",
     "release": "release-it",
     "release:minor": "release-it --minor",

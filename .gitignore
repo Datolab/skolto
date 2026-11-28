@@ -20,7 +20,8 @@ dist/
 *.crx
 *.zip
 
-# The global gitignore skips these, but CI needs them: the icons ship in the package and the
+# The global gitignore skips these, but CI needs them: the icons ship in the package, the store graphics are uploaded from here, and the
 # lockfile pins what `pnpm install --frozen-lockfile` installs.
 !apps/extension/src/icons/*.png
+!marketing/chrome_store/*.png
 !pnpm-lock.yaml

@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="frame.css">
+<style>
+  body { width: 1280px; height: 800px; background: linear-gradient(135deg, #fff7f2 0%, #ffe6d9 100%); display: flex; align-items: center; padding: 0 72px; gap: 64px; }
+  .copy { flex: 1; }
+  .logo { font-size: 26px; margin-bottom: 40px; color: var(--accent); }
+  .headline { font-size: 76px; margin-bottom: 26px; }
+  .sub { font-size: 25px; max-width: 470px; }
+  .stage { width: 600px; height: 800px; position: relative; }
+  .browser { position: absolute; left: 0; right: 0; top: 70px; bottom: -40px; }
+  .browser .toolbar { justify-content: flex-end; }
+  .popup { position: absolute; right: 6px; top: 122px; width: 551px; height: 640px; }
+  .popup iframe { width: 440px; height: 512px; transform: scale(1.25); }
+</style></head>
+<body>
+  <div class="copy">
+    <div class="logo"><img src="/apps/extension/src/icons/icon128.png" width="44" height="44" alt="">skolto</div>
+    <h1 class="headline">Be the<br><em>first reply.</em></h1>
+    <p class="sub">Unanswered Reddit questions from the last 24 hours, in the subreddits you know best.</p>
+  </div>
+  <div class="stage">
+    <div class="window browser">
+      <div class="toolbar"><div class="dots"><i></i><i></i><i></i></div><div class="address"></div>
+        <div class="ext"><img src="/apps/extension/src/icons/icon32.png" alt=""><span class="badge">3</span></div></div>
+    </div>
+    <div class="popup"><iframe class="scaled" src="/apps/extension/src/popup/popup.html"></iframe></div>
+  </div>
+</body></html>
