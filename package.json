@@ -1,0 +1,17 @@
+{
+  "name": "skolto",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "pack": "mkdir -p dist && rm -f dist/skolto-$npm_package_version.zip && zip -r dist/skolto-$npm_package_version.zip manifest.json background.js lib popup options icons -x \"*.DS_Store\""
+  },
+  "description": "Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply.",
+  "homepage": "https://skolto.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Datolab/skolto.git"
+  },
+  "author": "Herson Cruz <https://hersoncruz.com> \u00b7 Datolab LLC"
+}

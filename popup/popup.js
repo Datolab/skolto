@@ -1,0 +1,83 @@
+import { getState } from '../lib/storage.js';
+
+const $ = sel => document.querySelector(sel);
+let markedSeen = false;
+const unseenAtOpen = new Set();
+
+function ago(sec) {
+  const m = Math.floor((Date.now() / 1000 - sec) / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  return h < 48 ? `${h}h ago` : `${Math.floor(h / 24)}d ago`;
+}
+
+function el(tag, props = {}, ...children) {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const c of children) n.append(c);
+  return n;
+}
+
+async function render() {
+  const { watchlists, results, status } = await getState();
+
+  const sel = $('#wl-filter');
+  const current = sel.value;
+  sel.replaceChildren(el('option', { value: '', textContent: 'All watchlists' }),
+    ...watchlists.map(w => el('option', { value: w.id, textContent: w.name })));
+  sel.value = watchlists.some(w => w.id === current) ? current : '';
+
+  const items = Object.values(results)
+    .filter(r => !sel.value || r.watchlists.includes(sel.value))
+    .sort((a, b) => b.created_utc - a.created_utc);
+
+  $('#list').replaceChildren(...items.map(r => {
+    const li = el('li', { className: (!r.seen || unseenAtOpen.has(r.id)) ? 'unseen' : '' },
+      el('a', { href: r.permalink, target: '_blank', textContent: r.title }),
+      el('div', { className: 'meta', textContent:
+        `r/${r.subreddit} · ${ago(r.created_utc)} · ${r.score} pts · ${r.realReplies} real replies${r.flair ? ' · ' + r.flair : ''}` }),
+      r.snippet ? el('div', { className: 'snippet', textContent: r.snippet }) : ''
+    );
+    const x = el('button', { className: 'dismiss', title: 'Dismiss', textContent: '✕' });
+    x.onclick = () => dismiss(r.id);
+    li.append(x);
+    return li;
+  }));
+  $('#empty').hidden = items.length > 0;
+
+  const s = $('#status');
+  s.replaceChildren();
+  if (status.running) s.append('Scanning…');
+  else if (status.lastScanAt) {
+    s.append(`Last scan ${ago(status.lastScanAt / 1000)} · ${status.checked ?? 0} posts checked · ${items.length} shown`);
+  } else s.append('Not scanned yet.');
+  for (const e of status.errors || []) s.append(el('div', { className: 'err', textContent: e }));
+  $('#scan').disabled = Boolean(status.running);
+
+  if (!markedSeen) {
+    markedSeen = true;
+    const unseen = Object.values(results).some(r => !r.seen);
+    if (unseen) {
+      for (const r of Object.values(results)) { if (!r.seen) unseenAtOpen.add(r.id); r.seen = true; }
+      // Keep highlight for this popup session; storage update clears the badge.
+      chrome.storage.local.set({ results });
+    }
+  }
+}
+
+async function dismiss(id) {
+  const { results, dismissed } = await getState();
+  delete results[id];
+  dismissed[id] = Date.now();
+  await chrome.storage.local.set({ results, dismissed });
+}
+
+$('#scan').onclick = async () => {
+  $('#scan').disabled = true;
+  await chrome.runtime.sendMessage({ type: 'scan' });
+};
+$('#options').onclick = () => chrome.runtime.openOptionsPage();
+$('#wl-filter').onchange = render;
+
+let pending;
+chrome.storage.onChanged.addListener(() => { clearTimeout(pending); pending = setTimeout(render, 100); });
+render();

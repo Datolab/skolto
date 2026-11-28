@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>skolto — settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>skolto <small>be the first reply</small></h1>
+
+    <section>
+      <h2>Settings</h2>
+      <div class="grid">
+        <label>Scan every (minutes) <input type="number" id="intervalMin" min="5"></label>
+        <label>Min delay between requests (ms) <input type="number" id="minDelayMs" min="1000" step="100"></label>
+        <label>Keep results for (hours) <input type="number" id="retentionHours" min="1"></label>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>Watchlists</h2>
+        <button id="add">+ Add watchlist</button>
+      </div>
+      <div id="watchlists"></div>
+    </section>
+
+    <section id="diag">
+      <h2>Diagnostics</h2>
+      <p class="hint">Fetches one subreddit page the same way a scan does and reports what skolto can read. Read-only.</p>
+      <div class="row">
+        <input id="diag-sub" value="techsupport" placeholder="subreddit">
+        <button id="diag-run">Run diagnostics</button>
+        <button id="diag-copy" disabled>Copy report</button>
+        <button id="diag-dl" disabled>Download page HTML</button>
+      </div>
+      <textarea id="diag-out" readonly rows="14" placeholder="Report appears here"></textarea>
+    </section>
+
+    <footer>
+      <button id="save" class="primary">Save</button>
+      <span id="saved"></span>
+      <span class="credit"><a href="https://skolto.app" target="_blank">skolto.app</a> · built by <a href="https://hersoncruz.com" target="_blank">Herson Cruz</a> · <a href="https://datolab.com" target="_blank">Datolab</a></span>
+    </footer>
+
+    <template id="wl-tpl">
+      <fieldset class="wl">
+        <div class="row">
+          <input data-k="name" class="name" placeholder="Watchlist name">
+          <label class="inline"><input type="checkbox" data-k="enabled"> enabled</label>
+          <button class="del" title="Delete">Delete</button>
+        </div>
+        <label>Subreddits (comma-separated) <input data-k="subreddits" placeholder="webdev, learnprogramming, r/moodle"></label>
+        <div class="grid">
+          <label>Time window (hours) <input type="number" data-k="windowHours" min="1" max="168"></label>
+          <label>Max real replies <input type="number" data-k="maxReplies" min="0" max="50"></label>
+          <label>Min score <input type="number" data-k="minScore"></label>
+        </div>
+        <div class="grid">
+          <label>Include keywords (any) <input data-k="include" placeholder="api, integration"></label>
+          <label>Exclude keywords <input data-k="exclude" placeholder="hiring, [meta]"></label>
+          <label>Flairs (exact, optional) <input data-k="flairs" placeholder="Question, Help"></label>
+        </div>
+        <div class="checks">
+          <label class="inline"><input type="checkbox" data-k="questionsOnly"> Questions only</label>
+          <label class="inline" title="Fetch comments to ignore OP, AutoModerator and removed replies. Slower, more accurate.">
+            <input type="checkbox" data-k="deepCheck"> Deep check comments</label>
+          <label class="inline"><input type="checkbox" data-k="allowNsfw"> Include NSFW</label>
+        </div>
+      </fieldset>
+    </template>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
