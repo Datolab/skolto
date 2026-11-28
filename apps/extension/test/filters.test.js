@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isQuestion, parseTerms, matchesKeywords, basicMatch, countRealReplies, normalizeSub } from '../lib/filters.js';
+import { isQuestion, parseTerms, matchesKeywords, basicMatch, countRealReplies, normalizeSub } from '../src/lib/filters.js';
 
 const now = 1_800_000_000;
 const wl = { windowHours: 24, maxReplies: 0, deepCheck: true, minScore: 0, questionsOnly: true, include: '', exclude: '', flairs: '' };

@@ -1,0 +1,10 @@
+# skolto documentation
+
+- [Development](../DEVELOPMENT.md): setup, commands and the commit rules
+- [Release workflow](RELEASE_WORKFLOW.md): how a version gets to the Chrome Web Store
+- Architecture decisions:
+  - [ADR-0001](adr/0001-organize-the-repository-as-a-pnpm-and-turborepo-monorepo.md): organize the repository as a pnpm and Turborepo monorepo
+  - [ADR-0002](adr/0002-keep-the-extension-in-plain-javascript-with-no-build-step.md): keep the extension in plain JavaScript with no build step
+  - [ADR-0003](adr/0003-cut-releases-in-github-actions-and-publish-only-from-release-tags.md): cut releases in GitHub Actions and publish only from release tags
+
+New decisions: `adr new "Title"` from the repository root.

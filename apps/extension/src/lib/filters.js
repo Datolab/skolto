@@ -15,7 +15,7 @@ export function isQuestion(title = '', body = '') {
   if (t.includes('?')) return true;
   const firstLine = body.split('\n').find(l => l.trim()) || '';
   if (firstLine.length < 300 && firstLine.includes('?')) return true;
-  const normalized = t.replace(/^[\[(][^\])]*[\])]\s*/, ''); // strip "[Help] " style prefixes
+  const normalized = t.replace(/^[[(][^\])]*[\])]\s*/, ''); // strip "[Help] " style prefixes
   return QUESTION_STARTERS.some(w => normalized === w || normalized.startsWith(w + ' ') || normalized.startsWith(w + ','));
 }
 

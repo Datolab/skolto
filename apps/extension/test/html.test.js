@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePosts, parseComments, findMorePostsPath, detectBlockPage, parseAttrs } from '../lib/html.js';
+import { parsePosts, parseComments, findMorePostsPath, detectBlockPage, parseAttrs } from '../src/lib/html.js';
 
 // Fixture modeled on Reddit's shreddit markup. Real attribute names may drift; see README.
 const page = `
@@ -61,7 +61,7 @@ test('detectBlockPage / parseAttrs', () => {
 });
 
 test('cursor and fallback paths', async () => {
-  const { afterCursor, buildMorePostsPath, buildCommentsPath, findCommentLoaderPath } = await import('../lib/html.js');
+  const { afterCursor, buildMorePostsPath, buildCommentsPath, findCommentLoaderPath } = await import('../src/lib/html.js');
   assert.equal(afterCursor('1y7nl1c'), Buffer.from('t3_1y7nl1c').toString('base64'));
   assert.match(buildMorePostsPath('techsupport', '1y7nl1c', 3), /^\/svc\/shreddit\/community-more-posts\/new\/\?after=dDNf.*name=techsupport&feedLength=3$/);
   assert.equal(buildCommentsPath('techsupport', 'abc'), '/svc/shreddit/comments/r/techsupport/t3_abc?render-mode=partial&sort=new');

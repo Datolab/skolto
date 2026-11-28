@@ -1,0 +1,46 @@
+# Publishes a release tag to the Chrome Web Store (ADR-0003).
+name: Deploy
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  chrome_web_store:
+    runs-on: ubuntu-latest
+    environment:
+      name: chrome-web-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: node scripts/check-release-tag.js "$GITHUB_REF_NAME"
+      - name: Read the store listing from committed config
+        run: |
+          extension_id=$(node -p "require('./apps/extension/package.json').chromeWebStore.extensionId")
+          test -n "$extension_id" || { echo "Set chromeWebStore.extensionId in apps/extension/package.json"; exit 1; }
+          echo "EXTENSION_ID=$extension_id" >> "$GITHUB_ENV"
+      - run: pnpm pack
+      - name: Scan the package for secret values
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          unpacked="$RUNNER_TEMP/package"
+          unzip -q "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" -d "$unpacked"
+          node scripts/check-extension-package.js "$unpacked"
+      - name: Upload to the Chrome Web Store
+        env:
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        run: npx chrome-webstore-upload-cli@4.0.1 upload --source "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" --extension-id "$EXTENSION_ID"

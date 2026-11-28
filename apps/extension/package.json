@@ -1,0 +1,17 @@
+{
+  "name": "@skolto/extension",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "chromeWebStore": {
+    "extensionId": ""
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "eslint .",
+    "pack": "mkdir -p dist && rm -f dist/skolto-$npm_package_version.zip && cd src && zip -qr ../dist/skolto-$npm_package_version.zip . -x '*.DS_Store'"
+  },
+  "devDependencies": {
+    "yaml": "2.8.1"
+  }
+}

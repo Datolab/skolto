@@ -1,25 +1,50 @@
-# skolto
+<div align="center">
 
-**Be the first reply.** skolto is a free, open-source Chrome extension that finds unanswered Reddit questions from the last 24 hours across the subreddits you choose.
+# 🔭 skolto
 
-*Skolto* is Esperanto for "scout".
+### Be the first reply.
 
-Website: [skolto.app](https://skolto.app) · Built by [Herson Cruz](https://hersoncruz.com) at [Datolab](https://datolab.com)
+Find **unanswered Reddit questions from the last 24 hours** across the subreddits you care about,
+right from your browser toolbar.
 
-> skolto is an independent project and is not affiliated with or endorsed by Reddit, Inc.
+[![CI](https://github.com/Datolab/skolto/actions/workflows/ci.yml/badge.svg)](https://github.com/Datolab/skolto/actions/workflows/ci.yml)
+![Version](https://img.shields.io/github/package-json/v/Datolab/skolto?label=version)
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
+![No build step](https://img.shields.io/badge/build-none%20needed-success)
 
-## Install (developer mode)
+[skolto.app](https://skolto.app) · Built by [Herson Cruz](https://hersoncruz.com) at [Datolab](https://datolab.com)
 
-1. Open `chrome://extensions`
-2. Turn on **Developer mode** (top right)
-3. Click **Load unpacked** and pick this folder
-4. Pin the extension, open ⚙, edit the example watchlist, click **Save**
-5. Make sure you're **logged in to reddit.com** in this browser, then click **Scan now**
+<sub>*Skolto* is Esperanto for "scout".</sub>
 
-## How it works
+</div>
+
+---
+
+## ✨ What it does
+
+- 🎯 **Watchlists of subreddits**, each with its own filters: time window, minimum score, keywords
+  to include or exclude, flairs, and questions only.
+- 🧹 **Finds posts that are actually unanswered.** Replies from OP, AutoModerator, deleted users and
+  stickied mod notices don't count. Raise **Max real replies** to find posts that are barely
+  answered.
+- ⏰ **Scans in the background** on a schedule (every 30 min by default) and shows the number of
+  matches on the toolbar badge.
+- 🐢 **Gentle with Reddit.** Requests are serialized, jittered, back off on 429, and stop when a
+  block page appears.
+- 🔒 **Nothing leaves your browser.** No account and no server. Results stay in `chrome.storage.local`.
+
+## 🚀 Install (developer mode)
+
+1. Clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and pick **`apps/extension/src`**.
+4. Pin skolto, open ⚙, edit the example watchlist, and click **Save**.
+5. Make sure you're **logged in to reddit.com** in this browser, then click **Scan now**.
+
+## ⚙️ How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[chrome.alarms<br/>every N min] --> B[background.js<br/>scanAll]
     P[Popup: Scan now] --> B
     B --> C[/r/sub/new/ HTML<br/>+ more-posts partials/]
@@ -32,40 +57,69 @@ flowchart LR
     H --> I[Badge count + popup list]
 ```
 
-- **Reddit access:** Reddit blocks `.json` endpoints entirely ("You've been blocked by network security"), even for logged-in browsers. So skolto fetches the same HTML pages you see (`/r/<sub>/new/`, plus the "load more" partials) and parses the `<shreddit-post>` / `<shreddit-comment>` elements (`lib/html.js`). Requests go from the service worker with your cookies. If Reddit refuses, they're replayed inside an open reddit.com tab. If a block page is detected, the scan stops immediately.
-- **If Reddit changes its markup**, scans will report "Couldn't find posts in … page markup". Fix the attribute names in `lib/html.js` → `parsePosts` (check one post in DevTools: `[...document.querySelector('shreddit-post').attributes].map(a => a.name)`).
-- **Being gentle:** requests are serialized with a minimum delay (default 2.5 s + up to 1 s jitter), back off on 429, and page through at most 5 listing pages per subreddit. Scans run at most every 5 min (default 30).
-- **"Unanswered"** with deep check on means zero replies from anyone except OP, AutoModerator, deleted/removed users, or stickied mod notices. Raise **Max real replies** to find "barely answered" posts.
-- **Results** are kept for 72 h by default. Dismissed posts stay hidden for 7 days. Posts that get answered are removed on the next scan.
+<details>
+<summary><b>Under the hood</b></summary>
 
-## Files
+- **Reddit access.** Reddit blocks the `.json` endpoints ("You've been blocked by network
+  security"), even for logged-in browsers. So skolto fetches the same HTML pages you see
+  (`/r/<sub>/new/`, plus the "load more" partials) and parses the `<shreddit-post>` /
+  `<shreddit-comment>` elements (`lib/html.js`). Requests go from the service worker with your
+  cookies. If Reddit refuses them, they're replayed inside an open reddit.com tab. If a block page
+  is detected, the scan stops immediately.
+- **When Reddit changes its markup**, scans report "Couldn't find posts in … page markup". Fix the
+  attribute names in `lib/html.js` → `parsePosts`. To list them, check one post in DevTools:
+  `[...document.querySelector('shreddit-post').attributes].map(a => a.name)`.
+- **Pacing.** A minimum delay of 2.5 s plus up to 1 s of jitter between requests, at most 5
+  listing pages per subreddit, and scans at most every 5 min.
+- **"Unanswered"**, with deep check on, means zero replies from anyone except OP, AutoModerator,
+  deleted or removed users, and stickied mod notices.
+- **Retention.** Results are kept for 72 h by default. Dismissed posts stay hidden for 7 days. Posts
+  that get answered drop off on the next scan.
+
+</details>
+
+## 🗂️ Repository layout
+
+A pnpm + Turborepo monorepo ([ADR-0001](docs/adr/0001-organize-the-repository-as-a-pnpm-and-turborepo-monorepo.md)).
 
 | Path | Purpose |
 |---|---|
-| `manifest.json` | MV3 manifest |
-| `background.js` | Alarm scheduling, scan loop, badge |
-| `lib/reddit.js` | Throttled fetch, tab fallback, listing/comment fetchers |
-| `lib/html.js` | Parses Reddit's shreddit HTML into post/comment objects (unit tested) |
-| `lib/filters.js` | Pure filter logic (unit tested) |
-| `lib/storage.js` | Defaults and storage helpers |
-| `popup/` | Results list |
-| `options/` | Watchlists and settings |
-| `test/` | `node --test test/*.test.js` |
+| `apps/extension/src/manifest.json` | MV3 manifest |
+| `apps/extension/src/background.js` | Alarm scheduling, scan loop, badge |
+| `apps/extension/src/lib/reddit.js` | Throttled fetch, tab fallback, listing and comment fetchers |
+| `apps/extension/src/lib/html.js` | Parses Reddit's shreddit HTML into posts and comments |
+| `apps/extension/src/lib/filters.js` | Pure filter logic |
+| `apps/extension/src/lib/storage.js` | Defaults and storage helpers |
+| `apps/extension/src/popup/`, `options/` | Results list, watchlists and settings |
+| `apps/extension/test/` | Unit tests, plus contract tests for packaging, releases and CI |
+| `apps/web/` | The skolto.app site (placeholder) |
+| `scripts/` | Release and package checks run by CI |
+| `docs/` | [ADRs](docs/adr/), [release workflow](docs/RELEASE_WORKFLOW.md) |
 
-## Dev
+## 🛠️ Development
 
 ```bash
-npm run pack             # builds dist/skolto-<version>.zip for the Chrome Web Store
-node --test test/*.test.js        # filter unit tests (Node 20+)
+corepack enable && pnpm install
+pnpm test      # unit + contract tests
+pnpm lint
+pnpm pack      # apps/extension/dist/skolto-<version>.zip for the Chrome Web Store
 ```
 
-After editing, click the ↻ reload icon on the extension card in `chrome://extensions`.
+The extension has no build step ([ADR-0002](docs/adr/0002-keep-the-extension-in-plain-javascript-with-no-build-step.md)).
+After an edit, click ↻ on the extension card in `chrome://extensions`.
 
-## Ideas for next iterations
+Commits follow Conventional Commits, and releases are cut from GitHub Actions. See
+[DEVELOPMENT.md](DEVELOPMENT.md) and [docs/RELEASE_WORKFLOW.md](docs/RELEASE_WORKFLOW.md).
 
-- Search-based watchlists (`/search/?q=…&sort=new&t=day`) instead of only subreddit `/new`
-- "Rising but ignored" filter (score velocity with zero replies)
-- Hide posts I've already commented on
-- OP account age/karma filter
-- Desktop notifications for new matches; CSV export
-- Inline filter bar injected into reddit.com listing pages
+## 🧭 Ideas for next iterations
+
+- [ ] Search-based watchlists (`/search/?q=…&sort=new&t=day`), not only subreddit `/new`
+- [ ] "Rising but ignored" filter (score velocity with zero replies)
+- [ ] Hide posts I've already commented on
+- [ ] OP account age and karma filter
+- [ ] Desktop notifications for new matches, and CSV export
+- [ ] Inline filter bar on reddit.com listing pages
+
+---
+
+<sub>skolto is an independent project and is not affiliated with or endorsed by Reddit, Inc.</sub>
