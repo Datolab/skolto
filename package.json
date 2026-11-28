@@ -1,17 +1,47 @@
 {
   "name": "skolto",
-  "version": "0.4.0",
   "private": true,
+  "version": "0.4.0",
   "type": "module",
-  "scripts": {
-    "test": "node --test test/*.test.js",
-    "pack": "mkdir -p dist && rm -f dist/skolto-$npm_package_version.zip && zip -r dist/skolto-$npm_package_version.zip manifest.json background.js lib popup options icons -x \"*.DS_Store\""
-  },
   "description": "Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply.",
   "homepage": "https://skolto.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/Datolab/skolto.git"
   },
-  "author": "Herson Cruz <https://hersoncruz.com> \u00b7 Datolab LLC"
+  "author": "Herson Cruz <https://hersoncruz.com> · Datolab LLC",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{js,json,md,yml,html,css}\"",
+    "pack": "pnpm --filter @skolto/extension pack",
+    "prepare": "husky",
+    "release": "release-it",
+    "release:minor": "release-it --minor",
+    "release:major": "release-it --major"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "19.8.1",
+    "@commitlint/config-conventional": "19.8.1",
+    "@eslint/js": "9.35.0",
+    "@release-it/bumper": "6.0.1",
+    "@release-it/conventional-changelog": "8.0.2",
+    "eslint": "9.35.0",
+    "globals": "16.5.0",
+    "husky": "9.1.7",
+    "prettier": "3.6.2",
+    "release-it": "17.11.0",
+    "turbo": "2.5.8"
+  },
+  "packageManager": "pnpm@10.17.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
 }
