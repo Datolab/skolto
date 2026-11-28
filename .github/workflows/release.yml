@@ -1,5 +1,5 @@
 # Cuts a release (ADR-0003): bumps the version, writes CHANGELOG.md, and pushes a signed commit and
-# vX.Y.Z tag to main. The tag starts deploy.yml, which publishes the release.
+# vX.Y.Z tag to main. The tag starts deploy.yml, which uploads the release and submits it for review.
 name: Release
 
 on:

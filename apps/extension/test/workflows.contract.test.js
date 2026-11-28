@@ -66,6 +66,16 @@ test('the deploy checks the tag and scans the zip for every secret value before 
 
 test('the store listing identity comes from committed config, not from CI variables', () => {
   const job = workflow('deploy.yml').jobs.chrome_web_store;
-  assert.doesNotMatch(JSON.stringify(job), /(vars|secrets)\.EXTENSION_ID/);
+  assert.doesNotMatch(JSON.stringify(job), /(vars|secrets)\.(EXTENSION|PUBLISHER)_ID/);
   assert.match(runs(job), /chromeWebStore\.extensionId/);
+  assert.match(runs(job), /chromeWebStore\.publisherId/);
+});
+
+test('the deploy publishes the release, not only uploads a draft', () => {
+  // The CLI's bare form uploads and submits for review; its `upload` command leaves a draft.
+  const job = workflow('deploy.yml').jobs.chrome_web_store;
+  const upload = job.steps[indexOf(job, /chrome-webstore-upload/)].run;
+  assert.doesNotMatch(upload, /chrome-webstore-upload-cli@[\d.]+\s+upload\b/);
+  assert.match(upload, /--publisher-id "\$PUBLISHER_ID"/);
+  assert.match(upload, /--extension-id "\$EXTENSION_ID"/);
 });
