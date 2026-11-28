@@ -101,3 +101,11 @@ test('every package declares the license the repository is under', () => {
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')).license, 'MIT', file);
   }
 });
+
+test('the manifest asks only for the permissions the extension uses', () => {
+  // `tabs` shows "Read your browsing history" at install. The reddit.com host permission already
+  // lets chrome.tabs.query match reddit.com tabs by URL, so it isn't needed.
+  const manifest = JSON.parse(fs.readFileSync(path.join(extensionDir, 'src/manifest.json'), 'utf8'));
+  assert.deepEqual(manifest.permissions, ['storage', 'alarms', 'scripting']);
+  assert.deepEqual(manifest.host_permissions, ['https://www.reddit.com/*']);
+});
