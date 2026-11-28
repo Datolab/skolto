@@ -1,0 +1,71 @@
+// The GitHub Actions workflows are not exercised by the unit tests, so these pin the guarantees the
+// pipeline makes (ADR-0003): what triggers a publish, and what must pass before the upload runs.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const workflow = (name) => parse(fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8'));
+const runs = (job) => job.steps.map((step) => step.run ?? '').join('\n');
+const indexOf = (job, pattern) => job.steps.findIndex((step) => pattern.test(step.run ?? ''));
+
+test('CI runs the tests and lint on pull requests and on main', () => {
+  const ci = workflow('ci.yml');
+  assert.ok(ci.on.pull_request !== undefined);
+  assert.deepEqual(ci.on.push.branches, ['main']);
+  assert.match(runs(ci.jobs.test), /pnpm test/);
+  assert.match(runs(ci.jobs.test), /pnpm lint/);
+});
+
+test('CI checks the commit titles of a pull request, which feed the changelog', () => {
+  const ci = workflow('ci.yml');
+  assert.equal(ci.jobs.commit_messages.if, "github.event_name == 'pull_request'");
+  assert.match(runs(ci.jobs.commit_messages), /commitlint --from/);
+});
+
+test('a release is only cut by hand from main', () => {
+  const release = workflow('release.yml');
+  assert.deepEqual(Object.keys(release.on), ['workflow_dispatch']);
+  assert.equal(release.jobs.release.if, "github.ref == 'refs/heads/main'");
+  assert.match(runs(release.jobs.release), /release-it/);
+});
+
+test('the release pushes with a deploy key, so its tag starts the deploy workflow', () => {
+  // Pushes made with GITHUB_TOKEN start no workflows, so a tag pushed with it would never deploy.
+  const checkout = workflow('release.yml').jobs.release.steps.find((s) => s.uses?.startsWith('actions/checkout'));
+  assert.equal(checkout.with['ssh-key'], '${{ secrets.RELEASE_DEPLOY_KEY }}');
+});
+
+test('the release commit and tag are signed', () => {
+  const script = runs(workflow('release.yml').jobs.release);
+  assert.match(script, /commit\.gpgsign true/);
+  assert.match(script, /tag\.gpgsign true/);
+});
+
+test('the store upload runs only for vX.Y.Z tags', () => {
+  const deploy = workflow('deploy.yml');
+  assert.deepEqual(Object.keys(deploy.on), ['push']);
+  assert.deepEqual(deploy.on.push.tags, ['v[0-9]+.[0-9]+.[0-9]+']);
+  assert.equal(deploy.on.push.branches, undefined);
+});
+
+test('the deploy checks the tag and scans the zip for every secret value before uploading', () => {
+  const job = workflow('deploy.yml').jobs.chrome_web_store;
+  const upload = indexOf(job, /chrome-webstore-upload/);
+  assert.ok(upload > 0, 'no upload step');
+  const tagCheck = indexOf(job, /check-release-tag\.js/);
+  assert.ok(tagCheck >= 0 && tagCheck < upload, 'the tag check must come before the upload');
+  const scan = indexOf(job, /check-extension-package\.js/);
+  assert.ok(scan >= 0 && scan < upload, 'the package scan must come before the upload');
+  assert.equal(job.steps[scan].env.ALL_SECRETS, '${{ toJSON(secrets) }}');
+  assert.match(job.steps[scan].run, /unzip/);
+});
+
+test('the store listing identity comes from committed config, not from CI variables', () => {
+  const job = workflow('deploy.yml').jobs.chrome_web_store;
+  assert.doesNotMatch(JSON.stringify(job), /(vars|secrets)\.EXTENSION_ID/);
+  assert.match(runs(job), /chromeWebStore\.extensionId/);
+});
