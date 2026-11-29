@@ -9,7 +9,8 @@ flowchart TD
     C --> D[Signed commit and vX.Y.Z tag<br/>pushed with the deploy key]
     D --> E[Deploy workflow on the tag]
     E --> F[Check the tag, pack, unpack,<br/>scan for secrets and missing files]
-    F --> G[Upload to the Chrome Web Store]
+    F --> G[Upload to the Chrome Web Store<br/>and submit for review]
+    D --> H[Site workflow on the tag:<br/>build, scan, deploy skolto.app]
 ```
 
 ## Cutting a release
@@ -29,8 +30,9 @@ Repository secrets:
 | `RELEASE_GIT_EMAIL` | Email of the release commits; register the signing key on its GitHub account to show them as verified |
 | `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, `CWS_REFRESH_TOKEN` | Chrome Web Store API credentials |
 
-Committed config: put the store listing's ID in `chromeWebStore.extensionId` in
-`apps/extension/package.json`. Deploys fail until it is set.
+Committed config: `chromeWebStore.extensionId` and `chromeWebStore.publisherId` in
+`apps/extension/package.json`. Deploys fail until both are set. Step by step:
+[DEPLOY_RUNBOOK.md](DEPLOY_RUNBOOK.md).
 
 ## Releasing from a laptop
 

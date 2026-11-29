@@ -2,8 +2,12 @@
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
     },
     "lint": {
       "outputs": []
@@ -13,13 +17,18 @@
         "src/**",
         "test/**",
         "package.json",
+        "$TURBO_ROOT$/apps/extension/src/manifest.json",
+        "vite.config.js",
+        "index.html",
+        "privacy/**",
         "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/LICENSE",
         "$TURBO_ROOT$/apps/web/package.json",
         "$TURBO_ROOT$/.release-it.json",
         "$TURBO_ROOT$/commitlint.config.js",
         "$TURBO_ROOT$/scripts/**",
-        "$TURBO_ROOT$/.github/workflows/**"
+        "$TURBO_ROOT$/.github/workflows/**",
+        "$TURBO_ROOT$/marketing/chrome_store/*.png"
       ]
     },
     "dev": {

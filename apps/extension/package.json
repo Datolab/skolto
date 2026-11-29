@@ -5,7 +5,8 @@
   "license": "MIT",
   "type": "module",
   "chromeWebStore": {
-    "extensionId": ""
+    "extensionId": "lhbhocbonbjdeodkggjginibbdjlpjih",
+    "publisherId": "a3d8f12f-12f3-4d4f-a6a7-d2fef3503ebf"
   },
   "scripts": {
     "test": "node --test test/*.test.js",

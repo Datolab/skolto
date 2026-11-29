@@ -47,3 +47,14 @@ test('commit titles are held to Conventional Commits and 72 characters', async (
   assert.deepEqual(config.extends, ['@commitlint/config-conventional']);
   assert.deepEqual(config.rules['header-max-length'], [2, 'always', 72]);
 });
+
+test('the committed Chrome Web Store extension ID has the shape Chrome gives IDs', () => {
+  // 32 letters from a to p: a typo here would make every deploy fail with itemNotFound.
+  const { extensionId } = json('apps/extension/package.json').chromeWebStore;
+  assert.match(extensionId, /^[a-p]{32}$/);
+});
+
+test('the committed Chrome Web Store publisher ID has the shape of the dashboard URL segment', () => {
+  const { publisherId } = json('apps/extension/package.json').chromeWebStore;
+  assert.match(publisherId, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+});

@@ -27,20 +27,25 @@ jobs:
       - run: node scripts/check-release-tag.js "$GITHUB_REF_NAME"
       - name: Read the store listing from committed config
         run: |
-          extension_id=$(node -p "require('./apps/extension/package.json').chromeWebStore.extensionId")
-          test -n "$extension_id" || { echo "Set chromeWebStore.extensionId in apps/extension/package.json"; exit 1; }
-          echo "EXTENSION_ID=$extension_id" >> "$GITHUB_ENV"
+          for field in extensionId publisherId; do
+            value=$(node -p "require('./apps/extension/package.json').chromeWebStore.$field")
+            test -n "$value" || { echo "Set chromeWebStore.$field in apps/extension/package.json"; exit 1; }
+          done
+          echo "EXTENSION_ID=$(node -p "require('./apps/extension/package.json').chromeWebStore.extensionId")" >> "$GITHUB_ENV"
+          echo "PUBLISHER_ID=$(node -p "require('./apps/extension/package.json').chromeWebStore.publisherId")" >> "$GITHUB_ENV"
       - run: pnpm pack
-      - name: Scan the package for secret values
+      - name: Check the package for secret values and missing files
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
           unpacked="$RUNNER_TEMP/package"
           unzip -q "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" -d "$unpacked"
+          node scripts/check-secret-values.js "$unpacked"
           node scripts/check-extension-package.js "$unpacked"
-      - name: Upload to the Chrome Web Store
+      # The CLI's bare form uploads the zip and submits it for review; `upload` alone leaves a draft.
+      - name: Upload and publish to the Chrome Web Store
         env:
           CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: npx chrome-webstore-upload-cli@4.0.1 upload --source "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" --extension-id "$EXTENSION_ID"
+        run: npx chrome-webstore-upload-cli@4.0.1 --source "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" --extension-id "$EXTENSION_ID" --publisher-id "$PUBLISHER_ID"

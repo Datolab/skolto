@@ -1,0 +1,41 @@
+:root {
+  --accent: #d93a00;
+  --accent-dark: #a82d00;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --paper: #fff7f2;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.headline { font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
+.headline em { font-style: normal; color: var(--accent); }
+.sub { color: var(--muted); line-height: 1.4; margin: 0; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+.logo img { display: block; border-radius: 22%; }
+
+/* A generic browser window, no third-party branding */
+.window {
+  background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 70px rgba(68, 23, 0, 0.22), 0 0 0 1px rgba(68, 23, 0, 0.08);
+}
+.toolbar {
+  height: 44px; background: #f1efed; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  border-bottom: 1px solid #e4e1de;
+}
+.dots { display: flex; gap: 7px; margin-right: 10px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: #d6d2ce; display: block; }
+.address { flex: 1; height: 28px; border-radius: 14px; background: #fff; color: #78716c; font-size: 13px; display: flex; align-items: center; padding: 0 14px; }
+.ext { position: relative; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: #e7e3df; }
+.ext img { width: 18px; height: 18px; border-radius: 4px; }
+.badge {
+  position: absolute; right: -6px; bottom: -4px; min-width: 18px; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: var(--accent); color: #fff; font: 700 10px/16px system-ui; text-align: center;
+}
+iframe { border: 0; display: block; background: #fff; }
+.popup { border-radius: 10px; overflow: hidden; box-shadow: 0 18px 50px rgba(68, 23, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08); background: #fff; }
+.scaled { transform-origin: top left; }
