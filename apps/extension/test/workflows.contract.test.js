@@ -109,3 +109,27 @@ test('the store deploy scans the unpacked zip for secret values with the shared 
   const scan = indexOf(job, /check-secret-values\.js/);
   assert.ok(scan >= 0 && scan < indexOf(job, /chrome-webstore-upload/));
 });
+
+test('every action runs on Node.js 24, since runners have deprecated Node.js 20', () => {
+  // The first major of each action whose runtime is node24 (for composite actions, whose nested
+  // actions are).
+  const node24 = {
+    'actions/checkout': 5,
+    'actions/setup-node': 5,
+    'actions/upload-pages-artifact': 5,
+    'actions/deploy-pages': 5,
+    'pnpm/action-setup': 5,
+  };
+  const dir = path.join(root, '.github/workflows');
+  const uses = fs
+    .readdirSync(dir)
+    .flatMap((name) => Object.values(workflow(name).jobs).flatMap((job) => job.steps))
+    .map((step) => step.uses)
+    .filter(Boolean);
+  assert.ok(uses.length > 0);
+  for (const ref of uses) {
+    const [action, version] = ref.split('@');
+    assert.ok(action in node24, `${ref}: no known Node.js 24 version for this action`);
+    assert.ok(Number(version.replace(/^v/, '').split('.')[0]) >= node24[action], `${ref} runs on Node.js 20`);
+  }
+});
