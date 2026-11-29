@@ -1,12 +1,11 @@
-// Fails a deploy whose unpacked extension would leak a CI secret or miss a file it loads.
-// GitHub masks secrets in job logs only, not in files that end up in a package. Prints secret
-// names, never their values.
+// Fails a deploy whose unpacked extension misses a file that the manifest, a page or a module
+// loads. There is no bundler to catch a missing import (ADR-0002). Secret values are checked
+// separately by check-secret-values.js.
 //
-//   ALL_SECRETS='${{ toJSON(secrets) }}' node scripts/check-extension-package.js <unpacked dir>
+//   node scripts/check-extension-package.js <unpacked dir>
 import fs from 'node:fs';
 import path from 'node:path';
 
-const MIN_SECRET_LENGTH = 8;
 const IMPORT = /(?:^|[\s;])(?:import|export)\s[^'"]*?from\s*['"](\.{1,2}\/[^'"]+)['"]|import\(\s*['"](\.{1,2}\/[^'"]+)['"]\s*\)/g;
 const PAGE_ASSET = /<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g;
 
@@ -25,16 +24,6 @@ const resolve = (from, ref) => path.posix.normalize(path.posix.join(path.posix.d
 const isLocal = (ref) => !/^[a-z]+:|^\/\/|^#/i.test(ref);
 
 const problems = [];
-
-const secrets = Object.entries(JSON.parse(process.env.ALL_SECRETS || '{}')).filter(
-  ([, value]) => typeof value === 'string' && value.length >= MIN_SECRET_LENGTH,
-);
-for (const file of files) {
-  const content = fs.readFileSync(path.join(dir, file), 'latin1');
-  for (const [name, value] of secrets) {
-    if (content.includes(value)) problems.push(`${file} contains the value of ${name}`);
-  }
-}
 
 const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
 const named = [
@@ -65,7 +54,7 @@ for (const file of files) {
 }
 
 if (problems.length) {
-  console.error(`The extension package is not safe to publish:\n- ${problems.join('\n- ')}`);
+  console.error(`The extension package is incomplete:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Checked ${files.length} files against ${secrets.length} secret values: none leaked, nothing missing.`);
+console.log(`Checked ${files.length} files: nothing the extension loads is missing.`);

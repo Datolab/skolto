@@ -59,7 +59,7 @@ test('the deploy checks the tag and scans the zip for every secret value before 
   const tagCheck = indexOf(job, /check-release-tag\.js/);
   assert.ok(tagCheck >= 0 && tagCheck < upload, 'the tag check must come before the upload');
   const scan = indexOf(job, /check-extension-package\.js/);
-  assert.ok(scan >= 0 && scan < upload, 'the package scan must come before the upload');
+  assert.ok(scan >= 0 && scan < upload, 'the package check must come before the upload');
   assert.equal(job.steps[scan].env.ALL_SECRETS, '${{ toJSON(secrets) }}');
   assert.match(job.steps[scan].run, /unzip/);
 });
@@ -78,4 +78,10 @@ test('the deploy publishes the release, not only uploads a draft', () => {
   assert.doesNotMatch(upload, /chrome-webstore-upload-cli@[\d.]+\s+upload\b/);
   assert.match(upload, /--publisher-id "\$PUBLISHER_ID"/);
   assert.match(upload, /--extension-id "\$EXTENSION_ID"/);
+});
+
+test('the store deploy scans the unpacked zip for secret values with the shared check', () => {
+  const job = workflow('deploy.yml').jobs.chrome_web_store;
+  const scan = indexOf(job, /check-secret-values\.js/);
+  assert.ok(scan >= 0 && scan < indexOf(job, /chrome-webstore-upload/));
 });
