@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Help with the skolto Chrome extension: what its messages mean, and how to report a problem." />
+    <title>Support · skolto</title>
+    <link rel="icon" href="/icon48.png" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="prose">
+      <p><a href="/">← skolto</a></p>
+      <h1>Support</h1>
+      <p class="meta">Help with the skolto Chrome extension</p>
+
+      <p>
+        Most problems come from Reddit refusing or changing a page. Find the message skolto shows in
+        its popup below. If your problem isn't here,
+        <a href="#report">report it on GitHub</a>.
+      </p>
+
+      <h2 id="messages">What skolto's messages mean</h2>
+      <p>
+        Errors appear under the toolbar in skolto's popup. Each one starts with the subreddit it
+        happened in, such as <code>r/webdev:</code>.
+      </p>
+
+      <h3>Reddit refused the request. Open a reddit.com tab and scan again.</h3>
+      <p>
+        Reddit turned down a request made in the background. skolto can repeat it inside a
+        reddit.com tab, but none was open. Sign in at
+        <a href="https://www.reddit.com">www.reddit.com</a> in this browser, leave that tab open, and
+        click <strong>Scan now</strong>.
+      </p>
+
+      <h3>Reddit blocked the request ("network security"). Pausing — try again later or raise the request delay.</h3>
+      <p>
+        Reddit thinks the requests are coming too fast and blocked them. skolto stops the scan
+        straight away. Wait an hour or so, then open skolto's settings (⚙) and raise
+        <strong>Min delay between requests</strong>, for example to 5000 ms. Scanning fewer
+        subreddits, or less often, also helps.
+      </p>
+
+      <h3>Reddit rate-limited the request. Raise the request delay in settings.</h3>
+      <p>
+        Reddit asked skolto to slow down. Raise <strong>Min delay between requests</strong> in the
+        settings (⚙). skolto already waits and retries when Reddit asks it to, so seeing this often
+        means the delay is too short for the number of subreddits you scan.
+      </p>
+
+      <h3>Couldn't find posts in r/… page markup — Reddit may have changed its HTML.</h3>
+      <p>
+        skolto reads the same pages you see on reddit.com. When Reddit changes how those pages are
+        built, skolto can't find the posts in them until it's updated. Please
+        <a href="https://github.com/Datolab/skolto/issues/new?template=bug.yml">report it</a> with a
+        Diagnostics report, so we can fix it quickly.
+      </p>
+
+      <h3>Not found: /r/…/new/</h3>
+      <p>
+        The subreddit doesn't exist, or you can't see it: check the spelling in your watchlist. Private,
+        banned and quarantined subreddits can't be scanned.
+      </p>
+
+      <h3>Reddit returned 500 for …</h3>
+      <p>
+        Reddit had a problem of its own (any number other than 403, 404 or 429). It's usually
+        temporary: the next scan tries again.
+      </p>
+
+      <h3>No unanswered posts yet</h3>
+      <p>
+        The popup shows this until a scan finds something. If scans run without errors but nothing
+        shows up, your filters may be too narrow. In the watchlist, try:
+      </p>
+      <ul>
+        <li>a longer <strong>Time window</strong>, such as 48 hours;</li>
+        <li>a higher <strong>Max real replies</strong>, to include posts with a reply or two;</li>
+        <li>removing <strong>Include keywords</strong> or <strong>Flairs</strong>;</li>
+        <li>turning off <strong>Questions only</strong>, for subreddits where people ask without a question mark.</li>
+      </ul>
+      <p>Make sure the watchlist is <strong>enabled</strong>, and click <strong>Save</strong> after editing it.</p>
+
+      <h2 id="questions">Common questions</h2>
+
+      <h3>How often does skolto scan?</h3>
+      <p>
+        Every 30 minutes by default, and at most every 5 minutes. Change it with
+        <strong>Scan every (minutes)</strong> in the settings. Scans only run while Chrome is open.
+        <strong>Scan now</strong> in the popup starts one straight away.
+      </p>
+
+      <h3>Why did a post disappear from the list?</h3>
+      <p>
+        Someone answered it, and the next scan dropped it. Results also expire after 72 hours by
+        default (<strong>Keep results for (hours)</strong>), and posts you dismiss stay hidden for 7
+        days.
+      </p>
+
+      <h3>Does skolto post or reply for me?</h3>
+      <p>
+        No. skolto only reads Reddit. You open the post and reply yourself, as you normally would.
+      </p>
+
+      <h3>What does skolto do with my data?</h3>
+      <p>
+        Nothing leaves your browser. The <a href="/privacy/">privacy policy</a> lists what skolto
+        reads and what it saves.
+      </p>
+
+      <h2 id="diagnostics">Run Diagnostics</h2>
+      <p>
+        Diagnostics fetches one subreddit the way a scan does and reports what skolto could read. It
+        only reads; it doesn't change your watchlists or results.
+      </p>
+      <ol>
+        <li>Click skolto's toolbar icon, then ⚙ to open the settings.</li>
+        <li>Under <strong>Diagnostics</strong>, enter a subreddit that fails, such as <code>webdev</code>.</li>
+        <li>Click <strong>Run diagnostics</strong> and wait a few seconds.</li>
+        <li>Click <strong>Copy report</strong> and paste the report into your issue.</li>
+      </ol>
+      <p>
+        The report holds public information only: the subreddit, the titles of a few public posts,
+        and the usernames of a few public commenters. <strong>Don't</strong> attach the file from
+        <strong>Download page HTML</strong> to a public issue: it's the page exactly as your signed-in
+        browser received it, so it can include your Reddit username and account details. If we need
+        it, we'll ask for it in private.
+      </p>
+
+      <h2 id="report">Report a problem or suggest an idea</h2>
+      <p>
+        <a href="https://github.com/Datolab/skolto/issues">Search the existing issues</a> first: someone
+        may have reported it already. Otherwise, open one on GitHub:
+      </p>
+      <ul>
+        <li>
+          <a href="https://github.com/Datolab/skolto/issues/new?template=bug.yml">Report a bug</a>. The
+          form asks for the message skolto showed, skolto's version from
+          <code>chrome://extensions</code>, your Chrome version, and the Diagnostics report.
+        </li>
+        <li>
+          <a href="https://github.com/Datolab/skolto/issues/new?template=feature.yml">Suggest an idea</a>.
+          Tell us what you're trying to do; we'll work out how skolto could help.
+        </li>
+      </ul>
+      <p>
+        Issues are public, so leave out anything you wouldn't post on Reddit. For anything private,
+        reach Datolab LLC through <a href="https://datolab.com">datolab.com</a>.
+      </p>
+    </main>
+    <footer>
+      <p>
+        <a href="/">Home</a> · <a href="/privacy/">Privacy</a> ·
+        <a href="https://github.com/Datolab/skolto">Source code</a> · © Datolab LLC
+      </p>
+    </footer>
+  </body>
+</html>

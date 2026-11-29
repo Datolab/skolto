@@ -1,0 +1,16 @@
+name: Idea
+description: Suggest a way skolto could help you find questions to answer.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation, not the solution. For example, "I miss questions that are asked in comments".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: How you picture skolto doing it, if you have an idea.
