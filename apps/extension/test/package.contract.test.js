@@ -15,12 +15,15 @@ const { version } = JSON.parse(fs.readFileSync(path.join(extensionDir, 'package.
 
 const tempDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'skolto-package-'));
 
-function check(dir, secrets = {}) {
-  return spawnSync(process.execPath, [checkScript, dir], {
+const secretScript = path.join(root, 'scripts/check-secret-values.js');
+
+const run = (script, dir, secrets = {}) =>
+  spawnSync(process.execPath, [script, dir], {
     encoding: 'utf8',
     env: { PATH: process.env.PATH, ALL_SECRETS: JSON.stringify(secrets) },
   });
-}
+const check = (dir) => run(checkScript, dir);
+const scanSecrets = (dir, secrets) => run(secretScript, dir, secrets);
 
 function packedExtension() {
   execFileSync('npm', ['run', '--silent', 'pack'], { cwd: extensionDir, stdio: 'pipe' });
@@ -50,18 +53,18 @@ test('the packed zip leaves out tests and macOS metadata', () => {
   assert.ok(!files.some((f) => f.includes('.test.')), files.join(', '));
 });
 
-test('a package that contains a secret value fails without printing the value', () => {
+test('a directory that contains a secret value fails without printing the value', () => {
   const dir = copyOfSources();
   const secret = 'cws-refresh-token-1234567890';
   fs.appendFileSync(path.join(dir, 'background.js'), `\nconst leaked = '${secret}';\n`);
-  const result = check(dir, { CWS_REFRESH_TOKEN: secret });
+  const result = scanSecrets(dir, { CWS_REFRESH_TOKEN: secret });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /background\.js contains the value of CWS_REFRESH_TOKEN/);
   assert.ok(!(result.stdout + result.stderr).includes(secret));
 });
 
 test('short secret values are not matched, so they cannot fail every package by chance', () => {
-  const result = check(copyOfSources(), { SHORT: 'true' });
+  const result = scanSecrets(copyOfSources(), { SHORT: 'true' });
   assert.equal(result.status, 0, result.stderr);
 });
 

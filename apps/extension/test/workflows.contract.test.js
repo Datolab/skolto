@@ -59,7 +59,7 @@ test('the deploy checks the tag and scans the zip for every secret value before 
   const tagCheck = indexOf(job, /check-release-tag\.js/);
   assert.ok(tagCheck >= 0 && tagCheck < upload, 'the tag check must come before the upload');
   const scan = indexOf(job, /check-extension-package\.js/);
-  assert.ok(scan >= 0 && scan < upload, 'the package scan must come before the upload');
+  assert.ok(scan >= 0 && scan < upload, 'the package check must come before the upload');
   assert.equal(job.steps[scan].env.ALL_SECRETS, '${{ toJSON(secrets) }}');
   assert.match(job.steps[scan].run, /unzip/);
 });
@@ -78,4 +78,34 @@ test('the deploy publishes the release, not only uploads a draft', () => {
   assert.doesNotMatch(upload, /chrome-webstore-upload-cli@[\d.]+\s+upload\b/);
   assert.match(upload, /--publisher-id "\$PUBLISHER_ID"/);
   assert.match(upload, /--extension-id "\$EXTENSION_ID"/);
+});
+
+test('the site deploys on vX.Y.Z tags, and by hand so the privacy page can go live first', () => {
+  const site = workflow('site.yml');
+  assert.deepEqual(site.on.push.tags, ['v[0-9]+.[0-9]+.[0-9]+']);
+  assert.ok('workflow_dispatch' in site.on);
+  assert.equal(site.on.push.branches, undefined);
+});
+
+test('the site job gets only the permissions a Pages deploy needs', () => {
+  const site = workflow('site.yml');
+  assert.deepEqual(site.permissions, { contents: 'read', pages: 'write', 'id-token': 'write' });
+  assert.equal(site.jobs.pages.environment.name, 'github-pages');
+});
+
+test('the site is built, then scanned for every secret value, before it is published', () => {
+  const job = workflow('site.yml').jobs.pages;
+  const build = indexOf(job, /pnpm --filter @skolto\/web build/);
+  const scan = indexOf(job, /check-secret-values\.js apps\/web\/dist/);
+  const upload = job.steps.findIndex((step) => step.uses?.startsWith('actions/upload-pages-artifact'));
+  const deploy = job.steps.findIndex((step) => step.uses?.startsWith('actions/deploy-pages'));
+  assert.ok(build >= 0 && build < scan && scan < upload && upload < deploy, `build ${build}, scan ${scan}, upload ${upload}, deploy ${deploy}`);
+  assert.equal(job.steps[scan].env.ALL_SECRETS, '${{ toJSON(secrets) }}');
+  assert.equal(job.steps[upload].with.path, 'apps/web/dist');
+});
+
+test('the store deploy scans the unpacked zip for secret values with the shared check', () => {
+  const job = workflow('deploy.yml').jobs.chrome_web_store;
+  const scan = indexOf(job, /check-secret-values\.js/);
+  assert.ok(scan >= 0 && scan < indexOf(job, /chrome-webstore-upload/));
 });

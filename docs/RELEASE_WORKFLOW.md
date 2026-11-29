@@ -10,6 +10,7 @@ flowchart TD
     D --> E[Deploy workflow on the tag]
     E --> F[Check the tag, pack, unpack,<br/>scan for secrets and missing files]
     F --> G[Upload to the Chrome Web Store<br/>and submit for review]
+    D --> H[Site workflow on the tag:<br/>build, scan, deploy skolto.app]
 ```
 
 ## Cutting a release

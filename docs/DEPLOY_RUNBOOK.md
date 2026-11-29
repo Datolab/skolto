@@ -8,12 +8,40 @@ These one-time steps make that possible. Each says who does it and how to check 
 
 ```mermaid
 flowchart TD
+    S[0. Publish skolto.app<br/>with the privacy policy] --> A
     A[1. Create the store item<br/>as a draft, never submitted] --> B[2. Fill in the listing<br/>and privacy practices]
     B --> C[3. Commit the extension ID<br/>and publisher ID]
     C --> D[4. Chrome Web Store API<br/>credentials as secrets]
     D --> E[5. Release deploy key<br/>and signing key]
     E --> F[6. Run Release:<br/>the pipeline publishes]
 ```
+
+## 0. Publish skolto.app (you, at the registrar and in GitHub)
+
+The listing's privacy policy URL is `https://skolto.app/privacy/`, served by GitHub Pages
+(ADR-0005).
+
+1. **Verify the domain** so no other GitHub account can serve a site on it: Datolab organization
+   **Settings → Pages → Add a domain**, `skolto.app`. Add the TXT record GitHub shows, then click
+   **Verify**. Verify it on the organization
+   (`github.com/organizations/Datolab/settings/pages`), not on your personal account: the
+   repository's owner must hold the verification, or the custom domain is refused with "You must
+   verify your domain". The TXT host is `_github-pages-challenge-Datolab`.
+2. **DNS** at the registrar: delete the parking records (the `162.255.119.97` A record and any URL
+   redirect), then add:
+
+   | Type | Host | Value |
+   |---|---|---|
+   | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (four records) |
+   | AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+   | CNAME | `www` | `datolab.github.io.` |
+
+3. **Custom domain**: repository **Settings → Pages → Custom domain**, `skolto.app`, then tick
+   **Enforce HTTPS** once the certificate is issued. `.app` only works over HTTPS, so the site is
+   unreachable until then. That can take up to an hour after DNS changes.
+4. **Publish**: **Actions → Site → Run workflow** on `main`.
+
+Check: `curl -sI https://skolto.app/privacy/` returns `200`.
 
 ## 1. Create the store item (you, in the dashboard)
 
@@ -48,7 +76,7 @@ Both IDs are public identifiers, so they're committed, not stored as secrets:
 | Field in `apps/extension/package.json` | Where to find it |
 |---|---|
 | `chromeWebStore.extensionId` | The 32-letter ID in the item's dashboard URL |
-| `chromeWebStore.publisherId` | Dashboard → **Account**, the publisher ID. It's the same as MeetRinger's `PUBLISHER_ID` if both are under the Datolab publisher |
+| `chromeWebStore.publisherId` | The dashboard URL: `devconsole/<publisher-id>/<extension-id>/edit`. It's the same as MeetRinger's `PUBLISHER_ID` if both are under the Datolab publisher |
 
 Check: the Deploy workflow's "Read the store listing" step passes.
 

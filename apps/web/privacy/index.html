@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How the skolto Chrome extension handles your data: it collects none." />
+    <title>Privacy policy · skolto</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="prose">
+      <p><a href="/">← skolto</a></p>
+      <h1>Privacy policy</h1>
+      <p class="meta">Effective 2026-11-28</p>
+
+      <p>
+        skolto is a Chrome extension by Datolab LLC that finds unanswered questions on Reddit. This
+        policy covers the extension and this website.
+      </p>
+
+      <h2>The short version</h2>
+      <p>
+        skolto does not collect your data. Everything it reads and saves stays in your browser and
+        is never sent to Datolab or to anyone else. There are no accounts, no ads, no analytics and
+        no tracking.
+      </p>
+
+      <h2>What the extension reads</h2>
+      <p>
+        To find questions, skolto requests the Reddit pages for the subreddits in your watchlists,
+        and the pages of posts it needs to check for replies, from <code>www.reddit.com</code>. The
+        requests go from your browser, like opening those pages yourself, so your browser includes
+        your reddit.com sign-in. skolto never reads, stores or sends your Reddit cookies or
+        password. If Reddit refuses a request, skolto repeats it inside a reddit.com tab you
+        already have open.
+      </p>
+      <p>
+        www.reddit.com is the only site the extension contacts. What Reddit receives from those
+        requests is covered by
+        <a href="https://www.reddit.com/policies/privacy-policy">Reddit's privacy policy</a>.
+      </p>
+
+      <h2>What the extension saves, and where</h2>
+      <p>skolto saves the following in your browser's local extension storage, on your computer only:</p>
+      <ul>
+        <li>Your watchlists and settings.</li>
+        <li>
+          The questions it found: title, link, subreddit, the poster's public Reddit username, a
+          short excerpt, score and reply count. They're deleted after 72 hours by default, or
+          sooner when a post gets answered.
+        </li>
+        <li>The posts you dismissed, so they stay hidden, for 7 days.</li>
+        <li>The time and outcome of the last scan.</li>
+      </ul>
+      <p>
+        The Diagnostics tool in the settings shows you a report about one Reddit page. Copying the
+        report or downloading the page only happens when you click, and only to your own clipboard
+        or computer.
+      </p>
+      <p>Removing the extension deletes everything it saved.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><code>storage</code>: saves your watchlists, settings and results, as described above.</li>
+        <li><code>alarms</code>: runs scans in the background on the schedule you choose.</li>
+        <li>
+          <code>scripting</code>: repeats a refused Reddit request inside an open reddit.com tab.
+        </li>
+        <li>
+          <code>https://www.reddit.com/*</code>: requests the subreddit and post pages it checks,
+          and finds the open reddit.com tab.
+        </li>
+      </ul>
+
+      <h2>What we do with your data</h2>
+      <p>
+        Nothing: the data never reaches us, so we can't sell it, share it, use it for advertising
+        or creditworthiness, or let anyone read it. skolto's use of the information it handles
+        complies with the
+        <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        skolto.app uses no cookies and no analytics. It's hosted on GitHub Pages, which may log
+        visitors' IP addresses for security, under the
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+      </p>
+
+      <h2>Children</h2>
+      <p>skolto isn't directed at children under 13.</p>
+
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the new version will be posted here with a new effective date. Its
+        full history is public in the
+        <a href="https://github.com/Datolab/skolto">source repository</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Datolab LLC. For questions about this policy,
+        <a href="https://github.com/Datolab/skolto/issues">open an issue</a> or reach us through
+        <a href="https://datolab.com">datolab.com</a>.
+      </p>
+    </main>
+  </body>
+</html>

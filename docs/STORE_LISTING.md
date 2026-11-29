@@ -80,7 +80,7 @@ www.reddit.com.
 - Certify: not sold to third parties; not used or transferred for purposes unrelated to the single
   purpose; not used for creditworthiness or lending.
 
-**Privacy policy URL:** https://skolto.app/privacy *(not published yet)*
+**Privacy policy URL:** https://skolto.app/privacy/ (source: `apps/web/privacy/index.html`)
 
 ## Graphics
 

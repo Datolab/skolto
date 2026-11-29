@@ -34,12 +34,13 @@ jobs:
           echo "EXTENSION_ID=$(node -p "require('./apps/extension/package.json').chromeWebStore.extensionId")" >> "$GITHUB_ENV"
           echo "PUBLISHER_ID=$(node -p "require('./apps/extension/package.json').chromeWebStore.publisherId")" >> "$GITHUB_ENV"
       - run: pnpm pack
-      - name: Scan the package for secret values
+      - name: Check the package for secret values and missing files
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
           unpacked="$RUNNER_TEMP/package"
           unzip -q "apps/extension/dist/skolto-${GITHUB_REF_NAME#v}.zip" -d "$unpacked"
+          node scripts/check-secret-values.js "$unpacked"
           node scripts/check-extension-package.js "$unpacked"
       # The CLI's bare form uploads the zip and submits it for review; `upload` alone leaves a draft.
       - name: Upload and publish to the Chrome Web Store
