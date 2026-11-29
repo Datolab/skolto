@@ -29,6 +29,7 @@
         "$TURBO_ROOT$/commitlint.config.js",
         "$TURBO_ROOT$/scripts/**",
         "$TURBO_ROOT$/.github/workflows/**",
+        "$TURBO_ROOT$/.github/ISSUE_TEMPLATE/**",
         "$TURBO_ROOT$/marketing/chrome_store/*.png"
       ]
     },

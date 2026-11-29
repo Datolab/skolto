@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(web, '../..');
@@ -39,8 +40,7 @@ test('the support page warns not to post the downloaded page HTML publicly', () 
   assert.match(text, /Reddit username/);
 });
 
-test('the support page says where to report a problem', () => {
-  assert.match(page, /href="https:\/\/github\.com\/Datolab\/skolto\/issues\/new"/);
+test('the support page sends people to the existing issues before they open one', () => {
   assert.match(page, /href="https:\/\/github\.com\/Datolab\/skolto\/issues"/);
 });
 
@@ -52,3 +52,39 @@ test('the site build serves the support page at /support/, linked from the home 
   }
 });
 
+const templates = path.join(root, '.github/ISSUE_TEMPLATE');
+const form = (name) => parse(fs.readFileSync(path.join(templates, name), 'utf8'));
+const field = (f, id) => f.body.find((item) => item.id === id);
+
+test('every issue form the support page links to exists', () => {
+  const linked = [...page.matchAll(/issues\/new\?template=([\w.-]+)"/g)].map((m) => m[1]);
+  assert.ok(linked.includes('bug.yml') && linked.includes('feature.yml'), `linked: ${linked}`);
+  for (const name of linked) assert.ok(fs.existsSync(path.join(templates, name)), `${name} is missing`);
+});
+
+test('the bug form asks for what support needs to reproduce a problem', () => {
+  const bug = form('bug.yml');
+  for (const id of ['what-happened', 'message', 'skolto-version', 'chrome-version', 'diagnostics']) {
+    assert.ok(field(bug, id), `no ${id} field`);
+  }
+  for (const id of ['what-happened', 'skolto-version']) assert.equal(field(bug, id).validations?.required, true, `${id} is optional`);
+});
+
+test('the bug form makes reporters confirm they left out the page HTML, which can hold their username', () => {
+  const confirm = field(form('bug.yml'), 'privacy');
+  assert.equal(confirm.type, 'checkboxes');
+  const option = confirm.attributes.options.find((o) => /Download page HTML/.test(o.label));
+  assert.ok(option, 'no checkbox about the page HTML');
+  assert.equal(option.required, true);
+});
+
+test('the bug form offers every message skolto shows', () => {
+  const choices = field(form('bug.yml'), 'message').attributes.options.join('\n');
+  for (const message of errorMessages()) assert.ok(choices.includes(message), `missing: ${message}`);
+});
+
+test('blank issues are off, and GitHub sends people to the support page first', () => {
+  const config = form('config.yml');
+  assert.equal(config.blank_issues_enabled, false);
+  assert.ok(config.contact_links.some((l) => l.url === 'https://skolto.app/support/'));
+});

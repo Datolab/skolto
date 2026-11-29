@@ -1,0 +1,64 @@
+name: Bug report
+description: skolto shows an error, misses posts, or does something unexpected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you start, check [skolto.app/support](https://skolto.app/support/): it explains every
+        message skolto shows. Issues are public, so leave out anything you wouldn't post on Reddit.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: message
+    attributes:
+      label: Message skolto showed
+      description: The error under the toolbar in skolto's popup, if any.
+      options:
+        - No message
+        - No unanswered posts yet
+        - Reddit refused the request. Open a reddit.com tab and scan again.
+        - Reddit blocked the request ("network security"). Pausing — try again later or raise the request delay.
+        - Reddit rate-limited the request. Raise the request delay in settings.
+        - Couldn't find posts in r/… page markup — Reddit may have changed its HTML.
+        - "Not found: /r/…/new/"
+        - Reddit returned … for …
+        - Another message (paste it below)
+    validations:
+      required: true
+  - type: input
+    id: skolto-version
+    attributes:
+      label: skolto version
+      description: Shown on skolto's card in chrome://extensions.
+      placeholder: "0.4.1"
+    validations:
+      required: true
+  - type: input
+    id: chrome-version
+    attributes:
+      label: Chrome version
+      description: From chrome://version, or Chrome menu → Help → About Google Chrome.
+      placeholder: "142.0.7444.60"
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report
+      description: |
+        For scan problems: skolto settings (⚙) → Diagnostics → Run diagnostics → Copy report, then
+        paste it here. See https://skolto.app/support/#diagnostics.
+      render: json
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before you submit
+      options:
+        - label: >-
+            I haven't attached the file from Download page HTML. It's the page as my signed-in
+            browser received it, and it can include my Reddit username.
+          required: true
