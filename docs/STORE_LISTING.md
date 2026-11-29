@@ -52,6 +52,10 @@ skolto is an independent project and is not affiliated with or endorsed by Reddi
 
 **Category:** Productivity → Tools · **Language:** English
 
+**Homepage URL:** https://skolto.app/
+
+**Support URL:** https://skolto.app/support/ (source: `apps/web/support/index.html`)
+
 ## Privacy practices tab
 
 **Single purpose:**
