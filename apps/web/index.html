@@ -7,17 +7,116 @@
       name="description"
       content="Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply."
     />
+    <meta property="og:title" content="skolto · Be the first reply" />
+    <meta
+      property="og:description"
+      content="A Chrome extension that finds the Reddit questions nobody has answered yet, in the subreddits you choose."
+    />
     <title>skolto · Be the first reply</title>
+    <link rel="icon" href="/icon48.png" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body class="home">
+    <header class="hero">
+      <div class="swarm" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="brand"><img src="/icon48.png" alt="" width="28" height="28" /> skolto</p>
+        <h1>Be the first reply.</h1>
+        <p class="lede">
+          skolto watches the subreddits you choose and finds the questions from the last 24 hours
+          that nobody has answered yet.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Datolab/skolto#-install-developer-mode">Install from GitHub</a>
+          <a class="button" href="https://github.com/Datolab/skolto">View the source</a>
+        </div>
+        <p class="tally" aria-hidden="true"><span class="badge" data-found>0</span> unanswered questions found by the swarm behind this text</p>
+        <p class="fine">Coming soon to the Chrome Web Store · Free and open source · No account</p>
+      </div>
+    </header>
+
     <main>
-      <h1>skolto</h1>
-      <p>Be the first reply.</p>
+      <section class="steps" aria-labelledby="how">
+        <h2 id="how">Every cursor up there is a subreddit you watch</h2>
+        <ol>
+          <li>
+            <h3>Pick your subreddits</h3>
+            <p>
+              Group them into watchlists, each with its own filters: how far back to look, minimum
+              score, keywords to include or exclude, flairs, and questions only.
+            </p>
+          </li>
+          <li>
+            <h3>skolto scans in the background</h3>
+            <p>
+              Every 30 minutes by default, it reads each subreddit's newest posts, keeps the
+              questions, and checks who replied. The toolbar badge shows how many it found.
+            </p>
+          </li>
+          <li>
+            <h3>You reply first</h3>
+            <p>
+              Open the list, pick a question you can answer, and get there before anyone else. Dismiss
+              the ones you'll skip.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="split" aria-labelledby="unanswered">
+        <div>
+          <h2 id="unanswered">Unanswered means unanswered</h2>
+          <p>
+            A post with three comments can still be waiting for its first answer. skolto opens the
+            thread and doesn't count:
+          </p>
+          <ul class="checks">
+            <li>replies from the poster</li>
+            <li>AutoModerator</li>
+            <li>deleted and removed accounts</li>
+            <li>pinned moderator notices</li>
+          </ul>
+          <p>Want posts with only a reply or two? Raise the reply limit on the watchlist.</p>
+        </div>
+        <div class="post sample" aria-hidden="true" data-status="found">
+          <div class="post-meta">r/webdev · 6m</div>
+          <div class="post-title">How do I stop my CSS grid from overflowing on small screens?</div>
+          <div class="post-foot"><span class="post-replies">💬 3 · 0 real replies</span><span class="post-status">Unanswered</span></div>
+        </div>
+      </section>
+
+      <section class="pair">
+        <div>
+          <h2>Gentle with Reddit</h2>
+          <p>
+            One request at a time, with a pause between them. skolto backs off when Reddit asks it
+            to, and stops the scan if Reddit blocks a request.
+          </p>
+        </div>
+        <div>
+          <h2>Nothing leaves your browser</h2>
+          <p>
+            No account, no server, no ads, no analytics. skolto reads Reddit with your own reddit.com
+            sign-in and keeps your watchlists and results in your browser.
+            <a href="/privacy/">Read the privacy policy</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2>The best time to answer is before anyone else has.</h2>
+        <a class="button primary" href="https://github.com/Datolab/skolto#-install-developer-mode">Install from GitHub</a>
+      </section>
     </main>
+
     <footer>
-      <a href="/privacy/">Privacy</a> · <a href="https://github.com/Datolab/skolto">Source code</a> · ©
-      Datolab LLC
+      <p>
+        <a href="/privacy/">Privacy</a> · <a href="https://github.com/Datolab/skolto">Source code</a> · MIT
+        license · © Datolab LLC
+      </p>
+      <p>skolto is an independent project and is not affiliated with or endorsed by Reddit, Inc.</p>
     </footer>
+
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -93,7 +93,7 @@ A pnpm + Turborepo monorepo ([ADR-0001](docs/adr/0001-organize-the-repository-as
 | `apps/extension/src/lib/storage.js` | Defaults and storage helpers |
 | `apps/extension/src/popup/`, `options/` | Results list, watchlists and settings |
 | `apps/extension/test/` | Unit tests, plus contract tests for packaging, releases and CI |
-| `apps/web/` | The skolto.app site (placeholder) |
+| `apps/web/` | The skolto.app site: landing page and privacy policy |
 | `scripts/` | Release and package checks run by CI |
 | `docs/` | [ADRs](docs/adr/), [release workflow](docs/RELEASE_WORKFLOW.md) |
 
