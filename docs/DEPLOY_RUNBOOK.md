@@ -76,7 +76,7 @@ Both IDs are public identifiers, so they're committed, not stored as secrets:
 | Field in `apps/extension/package.json` | Where to find it |
 |---|---|
 | `chromeWebStore.extensionId` | The 32-letter ID in the item's dashboard URL |
-| `chromeWebStore.publisherId` | Dashboard → **Account**, the publisher ID. It's the same as MeetRinger's `PUBLISHER_ID` if both are under the Datolab publisher |
+| `chromeWebStore.publisherId` | The dashboard URL: `devconsole/<publisher-id>/<extension-id>/edit`. It's the same as MeetRinger's `PUBLISHER_ID` if both are under the Datolab publisher |
 
 Check: the Deploy workflow's "Read the store listing" step passes.
 
