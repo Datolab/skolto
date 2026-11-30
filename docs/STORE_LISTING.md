@@ -106,6 +106,11 @@ dashboard.
 Upload the screenshots in this order: search results show the first one. The graphics leave out
 Reddit's logo and interface on purpose; skolto isn't affiliated with Reddit.
 
+## Promo video
+
+The store's **Global promo video** field takes a YouTube URL. How the video is made, rendered and
+published: [PROMO_VIDEO.md](PROMO_VIDEO.md).
+
 ## Distribution tab
 
 - **Visibility:** Public, or Unlisted for a soft launch.
