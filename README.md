@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🔭 skolto
+<img src="apps/extension/src/icons/icon128.png" alt="" width="96" height="96" />
 
-### Be the first reply.
+# Skolto
+
+### `grep` for unanswered Reddit questions. Be the first reply.
 
 Find **unanswered Reddit questions from the last 24 hours** across the subreddits you care about,
 right from your browser toolbar.

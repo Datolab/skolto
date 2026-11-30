@@ -1,4 +1,4 @@
-# skolto documentation
+# Skolto documentation
 
 - [Development](../DEVELOPMENT.md): setup, commands and the commit rules
 - [Release workflow](RELEASE_WORKFLOW.md): how a version gets to the Chrome Web Store
