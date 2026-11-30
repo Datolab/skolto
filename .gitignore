@@ -25,3 +25,9 @@ dist/
 !apps/extension/src/icons/*.png
 !marketing/chrome_store/*.png
 !pnpm-lock.yaml
+
+# Promo video output: rendered by `pnpm video`, uploaded to YouTube, not committed
+marketing/promo_video/*.mp4
+marketing/promo_video/still-*.png
+# Voiceover takes, generated locally in VoiceStudio by voice.mjs
+marketing/promo_video/voice/

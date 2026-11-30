@@ -1,4 +1,5 @@
 import { getState } from '../lib/storage.js';
+import { isScanRunning } from '../lib/status.js';
 
 const $ = sel => document.querySelector(sel);
 let markedSeen = false;
@@ -46,12 +47,12 @@ async function render() {
 
   const s = $('#status');
   s.replaceChildren();
-  if (status.running) s.append('Scanning…');
+  if (isScanRunning(status)) s.append('Scanning…');
   else if (status.lastScanAt) {
     s.append(`Last scan ${ago(status.lastScanAt / 1000)} · ${status.checked ?? 0} posts checked · ${items.length} shown`);
   } else s.append('Not scanned yet.');
   for (const e of status.errors || []) s.append(el('div', { className: 'err', textContent: e }));
-  $('#scan').disabled = Boolean(status.running);
+  $('#scan').disabled = isScanRunning(status);
 
   if (!markedSeen) {
     markedSeen = true;

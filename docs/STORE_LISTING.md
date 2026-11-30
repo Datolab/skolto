@@ -15,7 +15,7 @@ draft that is never submitted. Follow [DEPLOY_RUNBOOK.md](DEPLOY_RUNBOOK.md).
 ## Store listing tab
 
 **Name** (from the manifest, max 75 characters):
-skolto
+Skolto: grep for unanswered Reddit questions
 
 **Summary** (from the manifest, max 132 characters):
 Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply.
@@ -105,6 +105,11 @@ dashboard.
 
 Upload the screenshots in this order: search results show the first one. The graphics leave out
 Reddit's logo and interface on purpose; skolto isn't affiliated with Reddit.
+
+## Promo video
+
+The store's **Global promo video** field takes a YouTube URL. How the video is made, rendered and
+published: [PROMO_VIDEO.md](PROMO_VIDEO.md).
 
 ## Distribution tab
 

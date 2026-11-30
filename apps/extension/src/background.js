@@ -139,6 +139,11 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 chrome.runtime.onStartup.addListener(scheduleAlarm);
 
+// A worker that was killed mid-scan leaves running:true in storage; no scan is in flight at load.
+getState().then(({ status }) => {
+  if (status.running && !scanning) chrome.storage.local.set({ status: { ...status, running: false } });
+});
+
 chrome.alarms.onAlarm.addListener(a => { if (a.name === ALARM) runScan(); });
 
 chrome.storage.onChanged.addListener((changes, area) => {

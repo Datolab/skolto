@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🔭 skolto
+<img src="apps/extension/src/icons/icon128.png" alt="" width="96" height="96" />
 
-### Be the first reply.
+# Skolto
+
+### `grep` for unanswered Reddit questions. Be the first reply.
 
 Find **unanswered Reddit questions from the last 24 hours** across the subreddits you care about,
 right from your browser toolbar.
@@ -34,7 +36,9 @@ right from your browser toolbar.
   block page appears.
 - 🔒 **Nothing leaves your browser.** No account and no server. Results stay in `chrome.storage.local`.
 
-## 🚀 Install (developer mode)
+## 🚀 Install
+
+[**Add skolto to Chrome**](https://chromewebstore.google.com/detail/lhbhocbonbjdeodkggjginibbdjlpjih) from the Chrome Web Store, or load it from source in developer mode:
 
 1. Clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).

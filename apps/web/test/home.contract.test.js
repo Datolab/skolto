@@ -16,14 +16,17 @@ test('any store link on the home page points at the committed extension ID', () 
   for (const link of links) assert.equal(link, `https://chromewebstore.google.com/detail/${extensionId}`);
 });
 
-test('until the store listing is approved, the install buttons lead to the install steps on GitHub', () => {
-  // The store page doesn't exist while the first version is in review, so a store link would 404.
+test('the primary install button leads to the Chrome Web Store listing', () => {
   const buttons = [...home.matchAll(/<a class="button primary" href="([^"]+)">([^<]+)<\/a>/g)];
   assert.ok(buttons.length > 0, 'no install button');
   for (const [, href, label] of buttons) {
-    assert.equal(href, 'https://github.com/Datolab/skolto#-install-developer-mode');
-    assert.doesNotMatch(label, /Chrome Web Store|Add to Chrome/);
+    assert.equal(href, `https://chromewebstore.google.com/detail/${extensionId}`);
+    assert.match(label, /Add to Chrome/);
   }
+});
+
+test('the home page no longer says the store listing is coming soon', () => {
+  assert.doesNotMatch(home, /coming soon/i);
 });
 
 test('the home page says skolto is not affiliated with Reddit', () => {

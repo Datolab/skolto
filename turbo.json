@@ -30,7 +30,9 @@
         "$TURBO_ROOT$/scripts/**",
         "$TURBO_ROOT$/.github/workflows/**",
         "$TURBO_ROOT$/.github/ISSUE_TEMPLATE/**",
-        "$TURBO_ROOT$/marketing/chrome_store/*.png"
+        "$TURBO_ROOT$/marketing/chrome_store/*.png",
+        "$TURBO_ROOT$/marketing/promo_video/*.html",
+        "$TURBO_ROOT$/marketing/promo_video/*.js"
       ]
     },
     "dev": {
