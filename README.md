@@ -34,7 +34,9 @@ right from your browser toolbar.
   block page appears.
 - 🔒 **Nothing leaves your browser.** No account and no server. Results stay in `chrome.storage.local`.
 
-## 🚀 Install (developer mode)
+## 🚀 Install
+
+[**Add skolto to Chrome**](https://chromewebstore.google.com/detail/lhbhocbonbjdeodkggjginibbdjlpjih) from the Chrome Web Store, or load it from source in developer mode:
 
 1. Clone this repository.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
