@@ -82,7 +82,7 @@ Add skolto.app to the profile's link. Choose the swarm frame, about 12 seconds i
 | 14.5–19.5 s | The poster's reply, AutoModerator and a deleted comment are struck out: 3 comments, 0 real replies | Replies from the poster, AutoModerator, or deleted accounts don't count. | A pop for each comment, a buzz for each strike, a chime for the verdict |
 | 19.5–25 s | The toolbar badge counts to 3, a click opens the real popup with sample data | It scans every 30 minutes, so your list is ready when you are. | Pops, a click, a whoosh |
 | 25–29 s | A reply is typed and posted as the first reply; its votes climb to 31 | Answer first, and watch the votes come in. | Key ticks, a click, vote ticks |
-| 29–33 s | End card: logo, "Be the first reply.", Chrome Web Store · skolto.app | skolto. Be the first reply. | A thud, a chime |
+| 29–33 s | End card: logo, "Skolto", "grep for unanswered Reddit questions", "Be the first reply.", Chrome Web Store · skolto.app | skolto. Be the first reply. | A thud, a chime |
 
 A whoosh plays at each scene change. To retime a scene, change `timeline.js`; to retime what happens
 inside it, change `beats.js`. The captions, the animation and the sounds follow.
@@ -138,7 +138,7 @@ approved.
 Upload `skolto-promo.mp4` to the Datolab YouTube channel, then paste its link in the Chrome Web Store
 dashboard → Store listing → **Promo video**.
 
-**Title:** skolto: Find Unanswered Reddit Questions and Be the First Reply
+**Title:** Skolto: Find Unanswered Reddit Questions and Be the First Reply
 
 **Description:**
 

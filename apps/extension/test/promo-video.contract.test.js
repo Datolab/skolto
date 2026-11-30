@@ -42,6 +42,10 @@ test('the video says skolto is not affiliated with Reddit, and uses none of its 
   assert.doesNotMatch(html + script, /snoo|redditstatic|reddit-logo|redditmedia/i);
 });
 
+test('the end card carries the store name and its grep tagline', () => {
+  assert.match(html, /<h1>Skolto<span class="grep">grep for unanswered Reddit questions<\/span><\/h1>/);
+});
+
 // ── Soundtrack ─────────────────────────────────────────────────────────────
 
 const { BEATS } = await import('../../../marketing/promo_video/beats.js');

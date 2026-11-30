@@ -678,6 +678,19 @@ section {
   line-height: 1;
 }
 
+.endcard .grep {
+  display: block;
+  margin-top: 14px;
+  font: 500 34px/1.2 ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.vertical .endcard .grep {
+  padding: 0 60px;
+  font-size: 30px;
+}
+
 .tagline {
   margin: 10px 0 0;
   font-size: 64px;
