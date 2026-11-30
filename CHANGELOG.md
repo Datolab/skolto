@@ -1,3 +1,28 @@
+
+
+## 0.4.1 (2026-11-30)
+
+
+### Features
+
+* add GitHub issue forms tied to the support page ([341d1fa](https://github.com/Datolab/skolto/commit/341d1fac29f7e8287208bc8760147bb67166656d))
+* **marketing:** add the grep tagline to the promo video end card ([0f321b0](https://github.com/Datolab/skolto/commit/0f321b05572b78d2d400fe3766da05836af535d5))
+* **marketing:** add the promo video pipeline ([36caca5](https://github.com/Datolab/skolto/commit/36caca5db315e6c730518fb76db94b029b9c6982))
+* rename the extension to Skolto with a grep tagline ([7abea94](https://github.com/Datolab/skolto/commit/7abea94a6b892f0deb12bac2487cb3df79a8f379))
+* render the Chrome Web Store graphics ([e7d9428](https://github.com/Datolab/skolto/commit/e7d94281be1ae7789ddf054b46ecdac405cc5663))
+* **web:** add the landing page with a cursor swarm ([d24ccbc](https://github.com/Datolab/skolto/commit/d24ccbc3d3a689e2238bceb5fb593775e4dbd22a))
+* **web:** add the privacy policy page ([cb57247](https://github.com/Datolab/skolto/commit/cb57247cf01ff70411b8868e0f5f932f16eeadec))
+* **web:** add the support page ([4cf8ba6](https://github.com/Datolab/skolto/commit/4cf8ba6d6c231dc18f2dd30c66ad23d102da0c12))
+* **web:** link the site and README to the Chrome Web Store listing ([58b4324](https://github.com/Datolab/skolto/commit/58b43248438325ad0d9c4b5a58c83921ac43336c))
+* **web:** scaffold the skolto.app site ([7dbbb27](https://github.com/Datolab/skolto/commit/7dbbb276e6b81a44a806b63e3fe4edc956b98bda))
+
+
+### Bug Fixes
+
+* **extension:** stop requesting the tabs permission ([0df4690](https://github.com/Datolab/skolto/commit/0df4690a609dde7f8362dea319ccba44f07b08b1))
+* **extension:** stop scans hanging on stalled Reddit requests ([ded8c05](https://github.com/Datolab/skolto/commit/ded8c05ee7e3d91dab30c73f9606a19a73f7d703))
+* **web:** keep the landing page heading sizes off the privacy page ([b3caf5f](https://github.com/Datolab/skolto/commit/b3caf5f123ffa488d02c900c9e492b78b30aba0f))
+
 # Changelog
 
 All notable changes to this project are documented here. Releases are generated from Conventional
