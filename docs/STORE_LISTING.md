@@ -15,7 +15,7 @@ draft that is never submitted. Follow [DEPLOY_RUNBOOK.md](DEPLOY_RUNBOOK.md).
 ## Store listing tab
 
 **Name** (from the manifest, max 75 characters):
-skolto
+Skolto: grep for unanswered Reddit questions
 
 **Summary** (from the manifest, max 132 characters):
 Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply.
