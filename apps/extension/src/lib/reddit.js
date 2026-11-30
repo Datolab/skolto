@@ -9,6 +9,9 @@ import { parsePosts, findMorePostsPath, buildMorePostsPath, parseComments, findC
 let lastRequestAt = 0;
 let minDelayMs = 2500;
 const MAX_PAGES = 8;
+let requestTimeoutMs = 30000;
+
+export function setRequestTimeout(ms) { requestTimeoutMs = ms; }
 
 export function setMinDelay(ms) { minDelayMs = Math.max(1000, ms | 0); }
 
@@ -32,15 +35,15 @@ async function fetchViaTab(url) {
   }
   const [{ result }] = await chrome.scripting.executeScript({
     target: { tabId: tabs[0].id },
-    func: async (u) => {
+    func: async (u, timeoutMs) => {
       try {
-        const r = await fetch(u, { credentials: 'include' });
+        const r = await fetch(u, { credentials: 'include', signal: AbortSignal.timeout(timeoutMs) });
         return { status: r.status, body: await r.text() };
       } catch (e) {
         return { status: 0, body: '', error: String(e) };
       }
     },
-    args: [url]
+    args: [url, requestTimeoutMs]
   });
   return result;
 }
@@ -51,10 +54,10 @@ export async function fetchHTML(path, attempt = 0) {
 
   let status = 0, body = '';
   try {
-    const r = await fetch(url, { credentials: 'include', headers: { Accept: 'text/html' } });
+    const r = await fetch(url, { credentials: 'include', headers: { Accept: 'text/html' }, signal: AbortSignal.timeout(requestTimeoutMs) });
     status = r.status;
     body = await r.text();
-  } catch { /* network/CORS → try tab */ }
+  } catch { /* network/CORS/timeout → try tab */ }
 
   if (status === 0 || status === 401 || status === 403) {
     ({ status, body } = await fetchViaTab(url));
