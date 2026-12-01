@@ -31,6 +31,8 @@ function stripTags(html) {
 const has = (a, k) => Object.prototype.hasOwnProperty.call(a, k);
 const num = v => { const n = parseInt(String(v ?? '').replace(/[^\d-]/g, ''), 10); return Number.isFinite(n) ? n : 0; };
 
+const POST_PATH = /^\/(?:r\/[\w-]+\/)?comments\/\w+/;
+
 /** Each `<shreddit-post …>…</shreddit-post>` → post object shaped like the old JSON fields. */
 export function parsePosts(html) {
   const posts = [];
@@ -42,6 +44,7 @@ export function parsePosts(html) {
     const rawId = a.id || a['post-id'] || a.thingid || '';
     const id = rawId.replace(/^t3_/, '');
     if (!id || !a['post-title'] || !a['created-timestamp']) continue; // skip carousels/placeholders
+    if (a.permalink && !POST_PATH.test(a.permalink)) continue; // never build a link from anything else
     const created = Date.parse(a['created-timestamp'] || a.created || '');
     const bodyMatch = inner.match(/<div[^>]*slot="text-body"[^>]*>([\s\S]*?)<\/div>\s*(?:<\/div>|<)/);
     const flairMatch = inner.match(/<shreddit-post-flair[\s\S]*?<\/shreddit-post-flair>/);

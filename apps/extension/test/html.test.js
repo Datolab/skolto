@@ -89,3 +89,12 @@ test('a post titled like a block message does not stop the scan', () => {
   assert.equal(detectBlockPage(titled), null);
   assert.equal(detectBlockPage('<html><body>Whoa there, pardner! Too many requests</body></html>') !== null, true);
 });
+
+test('parsePosts drops a post whose permalink is not a Reddit post path', () => {
+  const post = permalink => `<shreddit-post id="t3_p1" permalink="${permalink}" post-title="How?"
+    created-timestamp="2026-11-28T10:00:00+0000" comment-count="0"></shreddit-post>`;
+  for (const bad of ['@evil.example/x', '//evil.example/x', 'https://evil.example/r/a/comments/p1/', '.evil.example/']) {
+    assert.equal(parsePosts(post(bad)).length, 0, bad);
+  }
+  assert.equal(parsePosts(post('/r/webdev/comments/p1/how/')).length, 1);
+});
