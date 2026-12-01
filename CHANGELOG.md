@@ -1,5 +1,13 @@
 
 
+## [0.4.3](https://github.com/Datolab/skolto/compare/v0.4.2...v0.4.3) (2026-12-01)
+
+
+### Features
+
+* **extension:** show a NEW badge after an update ([5d3d694](https://github.com/Datolab/skolto/commit/5d3d694920dd10f72f374643d27a9f75bed1f11d))
+* **web:** add a What's New page built from the changelog ([c0f6122](https://github.com/Datolab/skolto/commit/c0f612240f9e0af2ca549fe6a564be7eb06f8bef))
+
 ## [0.4.2](https://github.com/Datolab/skolto/compare/v0.4.1...v0.4.2) (2026-12-01)
 
 
