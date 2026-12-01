@@ -82,3 +82,19 @@ test('parsePosts on real attribute set (r/techsupport, 2026-11-28)', () => {
   assert.equal(p.created_utc, Date.parse('2026-11-28T14:39:50.977Z') / 1000);
   assert.ok(!p.stickied && !p.locked && !p.removed_by_category && !p.promoted);
 });
+
+test('a post titled like a block message does not stop the scan', () => {
+  const titled = `<shreddit-post id="t3_x1" permalink="/r/webdev/comments/x1/api/" post-title="Too many requests to my API, how do I fix it?"
+    created-timestamp="2026-11-28T10:00:00+0000" comment-count="0"></shreddit-post>`;
+  assert.equal(detectBlockPage(titled), null);
+  assert.equal(detectBlockPage('<html><body>Whoa there, pardner! Too many requests</body></html>') !== null, true);
+});
+
+test('parsePosts drops a post whose permalink is not a Reddit post path', () => {
+  const post = permalink => `<shreddit-post id="t3_p1" permalink="${permalink}" post-title="How?"
+    created-timestamp="2026-11-28T10:00:00+0000" comment-count="0"></shreddit-post>`;
+  for (const bad of ['@evil.example/x', '//evil.example/x', 'https://evil.example/r/a/comments/p1/', '.evil.example/']) {
+    assert.equal(parsePosts(post(bad)).length, 0, bad);
+  }
+  assert.equal(parsePosts(post('/r/webdev/comments/p1/how/')).length, 1);
+});
