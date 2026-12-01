@@ -114,6 +114,8 @@ export function parseComments(html) {
 
 /** Detect Reddit's block / interstitial pages so we stop instead of hammering. */
 export function detectBlockPage(html) {
+  // A page with real posts or comments isn't a block page, whatever a post title says.
+  if (/<shreddit-(?:post|comment)[\s>]/.test(html)) return null;
   const head = html.slice(0, 20000).toLowerCase();
   if (head.includes('blocked by network security')) return 'Reddit blocked the request ("network security"). Pausing — try again later or raise the request delay.';
   if (head.includes('whoa there, pardner') || head.includes('too many requests')) return 'Reddit rate-limited the request. Raise the request delay in settings.';
