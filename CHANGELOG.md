@@ -1,5 +1,13 @@
 
 
+## [0.4.2](https://github.com/Datolab/skolto/compare/v0.4.1...v0.4.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **extension:** accept only Reddit post paths as post links ([4f70e60](https://github.com/Datolab/skolto/commit/4f70e6095c7997b33e2f1ad53ce245eec5cf408f))
+* **extension:** stop post titles from halting scans ([7900546](https://github.com/Datolab/skolto/commit/7900546fe7cde727f5afcbfbf529dd0c01e8d484))
+
 ## 0.4.1 (2026-11-30)
 
 
