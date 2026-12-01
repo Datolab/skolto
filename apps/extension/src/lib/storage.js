@@ -28,13 +28,14 @@ export const DEFAULT_WATCHLISTS = () => [
 ];
 
 export async function getState() {
-  const s = await chrome.storage.local.get(['settings', 'watchlists', 'results', 'dismissed', 'status']);
+  const s = await chrome.storage.local.get(['settings', 'watchlists', 'results', 'dismissed', 'status', 'whatsNewUnseen']);
   return {
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}) },
     watchlists: s.watchlists || [],
     results: s.results || {},
     dismissed: s.dismissed || {},
-    status: s.status || {}
+    status: s.status || {},
+    unseenVersion: s.whatsNewUnseen || null
   };
 }
 

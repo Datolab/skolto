@@ -66,6 +66,17 @@ footer p {
   margin-top: -0.5rem;
 }
 
+.prose .release {
+  margin-top: 2.5rem;
+}
+
+.prose .release time {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .prose code {
   font-size: 0.9em;
   background: var(--line);

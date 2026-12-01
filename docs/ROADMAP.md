@@ -15,12 +15,12 @@ by hand, was approved by Google on 2026-11-30.
 - **Landing, privacy and support pages** on skolto.app, with issue forms tied to the support page
 - **Releases from GitHub Actions** (0.4.1): the Release workflow bumps the version, writes `CHANGELOG.md` and tags; the tag starts the store upload ([ADR-0003](adr/0003-cut-releases-in-github-actions-and-publish-only-from-release-tags.md))
 - **Store name and tagline** (0.4.1): "Skolto: grep for unanswered Reddit questions"
+- **What's New page** (unreleased): skolto.app/whats-new lists the latest Features and Bug Fixes, built from `CHANGELOG.md` at site build time
+- **Update badge** (unreleased): after an update the toolbar icon shows NEW until the popup is opened, and the popup links to What's New
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
 
-- **What's New page and changelog on the site**: generate `changelog.json` from `CHANGELOG.md` at build time and publish it at skolto.app/whats-new. Visitors see only Features and Bug Fixes, not chores, tests or CI.
-- **Update and install notifications in the extension**: a welcome page on install and a NEW badge on the toolbar icon after an update, linking to the What's New page. Today the extension does neither (see [Update notifications](#update-notifications)).
 - **Dependency updates**: `pnpm audit` reports 23 advisories, all in dev tooling (`release-it`, `eslint`, `vite`, `turbo`, `yaml`). None ship in the extension.
 - **Harden the workflows**: pin GitHub Actions by commit SHA, and pass `inputs.bump` to `release-it` through `env` instead of the shell command.
 - **Say it in the privacy policy**: scans send the user's logged-in Reddit cookies, because requests go through their own session.
@@ -35,9 +35,11 @@ Not planned. Build only once users ask for it.
 
 How people learn that a new version exists:
 
-- **Chrome updates the extension by itself**, usually within a few hours of the store approving a release. There is nothing to build for the update itself.
-- **The extension does not tell the user anything** when that happens. There is no `chrome.runtime.onInstalled` branch for `install` or `update` (`apps/extension/src/background.js` only sets defaults and the scan alarm), and no What's New page yet.
-- **Planned:** a welcome page on `install`, and on `update` a NEW badge on the toolbar icon that clears when the user opens What's New. A badge rather than opening a tab, so an update never interrupts anyone.
+- **Chrome updates the extension by itself**, usually within a few hours of the store approving a release.
+- **After an update** the extension sets `whatsNewUnseen` to the new version and shows a blue **NEW** badge on the toolbar icon. Unseen matches keep priority: while there are any, the icon shows their count instead. Opening the popup clears the notice, and the popup shows a "Skolto X.Y.Z is here · See what's new" link to [skolto.app/whats-new](https://skolto.app/whats-new/) for that session. An update never opens a tab.
+- **A fresh install** announces nothing. A welcome page for new installs is not planned yet.
+- **After a browser restart** the toolbar badge is rebuilt from storage, because Chrome does not keep it.
+- **The page** is `apps/web/whats-new/index.html`. `changelog-plugin.js` fills it from `CHANGELOG.md` when the site is built, keeping only Features and Bug Fixes, so each release shows up on the site when its tag deploys it.
 
 ## Fix log
 
