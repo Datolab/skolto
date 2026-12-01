@@ -2,6 +2,7 @@ import { basicMatch, countRealReplies, normalizeSub } from './lib/filters.js';
 import { fetchNew, fetchComments, fetchHTML, setMinDelay } from './lib/reddit.js';
 import { parsePosts, parseComments, findMorePostsPath, buildMorePostsPath, findCommentLoaderPath, buildCommentsPath } from './lib/html.js';
 import { getState, ensureDefaults } from './lib/storage.js';
+import { badgeFor, unseenVersionAfter } from './lib/whats-new.js';
 
 const ALARM = 'skolto-scan';
 const LEGACY_ALARMS = ['threadscout-scan'];
@@ -15,9 +16,11 @@ async function scheduleAlarm() {
 }
 
 async function updateBadge(results) {
-  const unseen = Object.values(results).filter(r => !r.seen).length;
-  await chrome.action.setBadgeBackgroundColor({ color: '#d93a00' });
-  await chrome.action.setBadgeText({ text: unseen ? String(Math.min(unseen, 999)) : '' });
+  const { unseenVersion } = await getState();
+  const unseenResults = Object.values(results).filter(r => !r.seen).length;
+  const { text, color } = badgeFor({ unseenResults, unseenVersion });
+  await chrome.action.setBadgeBackgroundColor({ color });
+  await chrome.action.setBadgeText({ text });
 }
 
 function toResult(post, wl, realReplies, existing) {
@@ -132,12 +135,18 @@ function runScan() {
   return scanning;
 }
 
-chrome.runtime.onInstalled.addListener(async () => {
+chrome.runtime.onInstalled.addListener(async details => {
   await ensureDefaults();
   await scheduleAlarm();
+  const unseen = unseenVersionAfter(details, chrome.runtime.getManifest().version);
+  if (unseen) await chrome.storage.local.set({ whatsNewUnseen: unseen });
 });
 
-chrome.runtime.onStartup.addListener(scheduleAlarm);
+// The toolbar badge doesn't survive a browser restart.
+chrome.runtime.onStartup.addListener(async () => {
+  await scheduleAlarm();
+  await updateBadge((await getState()).results);
+});
 
 // A worker that was killed mid-scan leaves running:true in storage; no scan is in flight at load.
 getState().then(({ status }) => {
@@ -148,7 +157,7 @@ chrome.alarms.onAlarm.addListener(a => { if (a.name === ALARM) runScan(); });
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.settings) scheduleAlarm();
-  if (area === 'local' && changes.results) updateBadge(changes.results.newValue || {});
+  if (area === 'local' && (changes.results || changes.whatsNewUnseen)) getState().then(({ results }) => updateBadge(results));
 });
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {

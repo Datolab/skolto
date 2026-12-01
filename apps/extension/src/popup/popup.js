@@ -1,8 +1,10 @@
 import { getState } from '../lib/storage.js';
 import { isScanRunning } from '../lib/status.js';
+import { WHATS_NEW_URL } from '../lib/whats-new.js';
 
 const $ = sel => document.querySelector(sel);
 let markedSeen = false;
+let updatedTo = null; // the version announced by the badge, kept for this popup session
 const unseenAtOpen = new Set();
 
 function ago(sec) {
@@ -19,7 +21,15 @@ function el(tag, props = {}, ...children) {
 }
 
 async function render() {
-  const { watchlists, results, status } = await getState();
+  const { watchlists, results, status, unseenVersion } = await getState();
+
+  if (unseenVersion) {
+    updatedTo = unseenVersion;
+    chrome.storage.local.remove('whatsNewUnseen'); // seen: the badge goes away
+  }
+  const notice = $('#update');
+  notice.hidden = !updatedTo;
+  if (updatedTo) Object.assign(notice, { href: WHATS_NEW_URL, textContent: `Skolto ${updatedTo} is here · See what's new` });
 
   const sel = $('#wl-filter');
   const current = sel.value;
