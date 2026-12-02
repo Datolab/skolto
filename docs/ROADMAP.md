@@ -3,10 +3,11 @@
 What is done, what is next, and the track of every fix. `CHANGELOG.md` lists every release; this page
 adds the reason behind each fix and what is still open.
 
-## Status (2026-12-01)
+## Status (2026-12-02)
 
-Latest release: **0.4.1** (tag `v0.4.1`, cut by the Release workflow on 2026-11-30). 0.4.0, submitted
-by hand, was approved by Google on 2026-11-30.
+Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), pending store
+review. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before 0.4.4 was uploaded.
+0.4.0, submitted by hand, was approved by Google on 2026-11-30.
 
 ### ✅ Completed
 
@@ -15,8 +16,8 @@ by hand, was approved by Google on 2026-11-30.
 - **Landing, privacy and support pages** on skolto.app, with issue forms tied to the support page
 - **Releases from GitHub Actions** (0.4.1): the Release workflow bumps the version, writes `CHANGELOG.md` and tags; the tag starts the store upload ([ADR-0003](adr/0003-cut-releases-in-github-actions-and-publish-only-from-release-tags.md))
 - **Store name and tagline** (0.4.1): "Skolto: grep for unanswered Reddit questions"
-- **What's New page** (unreleased): skolto.app/whats-new lists the latest Features and Bug Fixes, built from `CHANGELOG.md` at site build time
-- **Update badge** (unreleased): after an update the toolbar icon shows NEW until the popup is opened, and the popup links to What's New
+- **What's New page** (0.4.3): skolto.app/whats-new lists the latest Features and Bug Fixes, built from `CHANGELOG.md` at site build time
+- **Update badge** (0.4.3): after an update the toolbar icon shows NEW until the popup is opened, and the popup links to What's New
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
@@ -48,12 +49,12 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
-| 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | after 0.4.3 |
-| 2026-12-01 | Accept only Reddit post paths as post links | A permalink was joined onto the Reddit origin unchecked, so a value like `@host/x` changed a link's host. Found in the security audit; Reddit generates these values, so it was defence in depth | `4f70e60` | after 0.4.1 |
-| 2026-12-01 | Stop post titles from halting scans | A post titled "too many requests" made a normal listing look like a block page, which aborts the whole scan, so one Reddit user could stop scans for everyone watching that subreddit. Found in the security audit | `7900546` | after 0.4.1 |
+| 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | 0.4.4 |
+| 2026-12-01 | Accept only Reddit post paths as post links | A permalink was joined onto the Reddit origin unchecked, so a value like `@host/x` changed a link's host. Found in the security audit; Reddit generates these values, so it was defence in depth | `4f70e60` | 0.4.2 |
+| 2026-12-01 | Stop post titles from halting scans | A post titled "too many requests" made a normal listing look like a block page, which aborts the whole scan, so one Reddit user could stop scans for everyone watching that subreddit. Found in the security audit | `7900546` | 0.4.2 |
 | 2026-11-30 | Stop scans hanging on stalled Reddit requests | Requests had no timeout, so one stalled fetch froze the scan and every later alarm reused it. A worker killed mid-scan left `running: true` in storage and the popup stuck on "Scanning…" with the button disabled. Reported as "scanning stuck since this morning" | `ded8c05` | 0.4.1 |
-| 2026-11-29 | Keep the landing page heading sizes off the privacy page | The privacy page inherited the landing page's headings | `b3caf5f` | 0.4.1 |
-| 2026-11-28 | Stop requesting the `tabs` permission | The extension only needs to find reddit.com tabs, which its host permission already allows, so the warning at install was unnecessary | `0df4690` | 0.4.1 |
+| 2026-11-29 | Keep the landing page heading sizes off the privacy page | The privacy page shares the stylesheet, and the global heading sizes made its title a 76px display heading that crowded the effective date | `b3caf5f` | 0.4.1 |
+| 2026-11-28 | Stop requesting the `tabs` permission | `tabs` adds "Read your browsing history" to the install prompt, and the only use was finding an open reddit.com tab, which the host permission already allows | `0df4690` | 0.4.1 |
 
 ### Security audit, 2026-12-01
 
