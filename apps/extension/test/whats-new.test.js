@@ -31,3 +31,10 @@ test('the link points at the page the site builds', () => {
   assert.equal(WHATS_NEW_URL, 'https://skolto.app/whats-new/');
   assert.ok(fs.existsSync(new URL('../../web/whats-new/index.html', import.meta.url)));
 });
+
+test('the popup and the options page always link to What\'s New, not only right after an update', () => {
+  for (const page of ['popup/popup.html', 'options/options.html']) {
+    const html = fs.readFileSync(new URL(`../src/${page}`, import.meta.url), 'utf8');
+    assert.ok(html.includes(`href="${WHATS_NEW_URL}"`), `${page} has no What's New link`);
+  }
+});
