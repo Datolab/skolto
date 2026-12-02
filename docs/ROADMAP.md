@@ -36,7 +36,7 @@ Not planned. Build only once users ask for it.
 How people learn that a new version exists:
 
 - **Chrome updates the extension by itself**, usually within a few hours of the store approving a release.
-- **After an update** the extension sets `whatsNewUnseen` to the new version and shows a blue **NEW** badge on the toolbar icon. Unseen matches keep priority: while there are any, the icon shows their count instead. Opening the popup clears the notice, and the popup shows a "Skolto X.Y.Z is here · See what's new" link to [skolto.app/whats-new](https://skolto.app/whats-new/) for that session. An update never opens a tab.
+- **After an update** the extension sets `whatsNewUnseen` to the new version and shows a blue **NEW** badge on the toolbar icon. Unseen matches keep priority: while there are any, the icon shows their count instead. Opening the popup clears the notice, and the popup shows a "Skolto X.Y.Z is here · See what's new" link to [skolto.app/whats-new](https://skolto.app/whats-new/) for that session. An update never opens a tab. The popup footer and the options page always link to What's New, so the way back doesn't depend on catching the badge.
 - **A fresh install** announces nothing. A welcome page for new installs is not planned yet.
 - **After a browser restart** the toolbar badge is rebuilt from storage, because Chrome does not keep it.
 - **The page** is `apps/web/whats-new/index.html`. `changelog-plugin.js` fills it from `CHANGELOG.md` when the site is built, keeping only Features and Bug Fixes, so each release shows up on the site when its tag deploys it.
@@ -48,6 +48,7 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
+| 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | after 0.4.3 |
 | 2026-12-01 | Accept only Reddit post paths as post links | A permalink was joined onto the Reddit origin unchecked, so a value like `@host/x` changed a link's host. Found in the security audit; Reddit generates these values, so it was defence in depth | `4f70e60` | after 0.4.1 |
 | 2026-12-01 | Stop post titles from halting scans | A post titled "too many requests" made a normal listing look like a block page, which aborts the whole scan, so one Reddit user could stop scans for everyone watching that subreddit. Found in the security audit | `7900546` | after 0.4.1 |
 | 2026-11-30 | Stop scans hanging on stalled Reddit requests | Requests had no timeout, so one stalled fetch froze the scan and every later alarm reused it. A worker killed mid-scan left `running: true` in storage and the popup stuck on "Scanning…" with the button disabled. Reported as "scanning stuck since this morning" | `ded8c05` | 0.4.1 |
