@@ -1,5 +1,12 @@
 
 
+## [0.4.4](https://github.com/Datolab/skolto/compare/v0.4.3...v0.4.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* **extension:** always link to What's New from the popup and options ([2009cb4](https://github.com/Datolab/skolto/commit/2009cb495e03b6e8ff96bb618937d0936989ed3d))
+
 ## [0.4.3](https://github.com/Datolab/skolto/compare/v0.4.2...v0.4.3) (2026-12-01)
 
 
