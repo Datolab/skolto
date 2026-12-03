@@ -1,4 +1,14 @@
+# Changelog
 
+## [0.4.6](https://github.com/Datolab/skolto/compare/v0.4.5...v0.4.6) (2026-12-03)
+
+### Features
+
+* **marketing:** add the Datolab YouTube channel banner ([31ea29d](https://github.com/Datolab/skolto/commit/31ea29d2f73d4d6fefcf949ec52d9dfb4fcef0ca))
+
+### Bug Fixes
+
+* **web:** build the site into its own folder in each test ([5568b97](https://github.com/Datolab/skolto/commit/5568b978b265470c359dbc288769ec5993c9c3f1))
 
 ## [0.4.5](https://github.com/Datolab/skolto/compare/v0.4.4...v0.4.5) (2026-12-02)
 
@@ -48,7 +58,7 @@
 * **extension:** stop scans hanging on stalled Reddit requests ([ded8c05](https://github.com/Datolab/skolto/commit/ded8c05ee7e3d91dab30c73f9606a19a73f7d703))
 * **web:** keep the landing page heading sizes off the privacy page ([b3caf5f](https://github.com/Datolab/skolto/commit/b3caf5f123ffa488d02c900c9e492b78b30aba0f))
 
-# Changelog
+
 
 All notable changes to this project are documented here. Releases are generated from Conventional
 Commits by release-it (see [docs/RELEASE_WORKFLOW.md](docs/RELEASE_WORKFLOW.md)).
