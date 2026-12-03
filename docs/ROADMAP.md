@@ -5,8 +5,9 @@ adds the reason behind each fix and what is still open.
 
 ## Status (2026-12-02)
 
-Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), pending store
-review. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before 0.4.4 was uploaded.
+Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), published on the
+Chrome Web Store on 2026-12-02. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before
+0.4.4 was uploaded.
 0.4.0, submitted by hand, was approved by Google on 2026-11-30.
 
 ### ✅ Completed
