@@ -14,7 +14,7 @@
   },
   "plugins": {
     "@release-it/conventional-changelog": {
-      "preset": "conventionalcommits",
+      "preset": { "name": "conventionalcommits" },
       "infile": "CHANGELOG.md"
     },
     "@release-it/bumper": {
