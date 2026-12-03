@@ -2,10 +2,10 @@
 // (docs/STORE_LISTING.md), so the policy is held to what the extension actually does.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSite } from './site-build.js';
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(web, '../..');
@@ -42,7 +42,7 @@ test('the policy carries an effective date', () => {
 });
 
 test('the site build serves the policy at /privacy/ and links to it from the home page', () => {
-  execFileSync('npx', ['vite', 'build', '--logLevel', 'error'], { cwd: web, stdio: 'pipe' });
-  assert.ok(fs.existsSync(path.join(web, 'dist/privacy/index.html')), 'dist/privacy/index.html is missing');
-  assert.match(fs.readFileSync(path.join(web, 'dist/index.html'), 'utf8'), /href="\/privacy\/"/);
+  const dist = buildSite();
+  assert.ok(fs.existsSync(path.join(dist, 'privacy/index.html')), 'privacy/index.html is missing');
+  assert.match(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'), /href="\/privacy\/"/);
 });
