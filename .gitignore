@@ -24,6 +24,7 @@ dist/
 # lockfile pins what `pnpm install --frozen-lockfile` installs.
 !apps/extension/src/icons/*.png
 !marketing/chrome_store/*.png
+!marketing/youtube_banner/*.png
 !pnpm-lock.yaml
 
 # Promo video output: rendered by `pnpm video`, uploaded to YouTube, not committed

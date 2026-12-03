@@ -20,6 +20,7 @@
     "pack": "pnpm --filter @skolto/extension pack",
     "graphics": "node marketing/chrome_store/render.mjs",
     "video": "node marketing/promo_video/render.mjs",
+    "banner": "node marketing/youtube_banner/render.mjs",
     "prepare": "husky",
     "release": "release-it",
     "release:minor": "release-it --minor",
@@ -28,15 +29,15 @@
   "devDependencies": {
     "@commitlint/cli": "19.8.1",
     "@commitlint/config-conventional": "19.8.1",
-    "@eslint/js": "9.35.0",
+    "@eslint/js": "9.39.5",
     "@release-it/bumper": "6.0.1",
     "@release-it/conventional-changelog": "8.0.2",
-    "eslint": "9.35.0",
+    "eslint": "9.39.5",
     "globals": "16.5.0",
     "husky": "9.1.7",
     "prettier": "3.6.2",
     "release-it": "17.11.0",
-    "turbo": "2.5.8"
+    "turbo": "2.11.13"
   },
   "packageManager": "pnpm@10.17.0",
   "engines": {
@@ -45,6 +46,10 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "lodash": ">=4.18.0",
+      "basic-ftp": ">=6.2.4"
+    }
   }
 }

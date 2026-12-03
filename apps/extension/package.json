@@ -14,6 +14,6 @@
     "pack": "mkdir -p dist && rm -f dist/skolto-$npm_package_version.zip && cd src && zip -qr ../dist/skolto-$npm_package_version.zip . -x '*.DS_Store' && cd .. && zip -qj dist/skolto-$npm_package_version.zip ../../LICENSE"
   },
   "devDependencies": {
-    "yaml": "2.8.1"
+    "yaml": "2.9.1"
   }
 }

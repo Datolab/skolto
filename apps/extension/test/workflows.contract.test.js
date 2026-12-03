@@ -110,6 +110,16 @@ test('the store deploy scans the unpacked zip for secret values with the shared 
   assert.ok(scan >= 0 && scan < indexOf(job, /chrome-webstore-upload/));
 });
 
+// Each `uses: owner/name@<sha> # vX.Y.Z` line, read from the file text because YAML drops the comment.
+function actionRefs() {
+  const dir = path.join(root, '.github/workflows');
+  return fs.readdirSync(dir).flatMap((name) =>
+    [...fs.readFileSync(path.join(dir, name), 'utf8').matchAll(/uses:\s*(\S+)@(\S+)(?:\s+#\s*(\S+))?/g)].map(
+      ([, action, sha, version = '']) => ({ action, sha, version, ref: `${action}@${sha}` }),
+    ),
+  );
+}
+
 test('every action runs on Node.js 24, since runners have deprecated Node.js 20', () => {
   // The first major of each action whose runtime is node24 (for composite actions, whose nested
   // actions are).
@@ -120,16 +130,31 @@ test('every action runs on Node.js 24, since runners have deprecated Node.js 20'
     'actions/deploy-pages': 5,
     'pnpm/action-setup': 5,
   };
-  const dir = path.join(root, '.github/workflows');
-  const uses = fs
-    .readdirSync(dir)
-    .flatMap((name) => Object.values(workflow(name).jobs).flatMap((job) => job.steps))
-    .map((step) => step.uses)
-    .filter(Boolean);
+  const uses = actionRefs();
   assert.ok(uses.length > 0);
-  for (const ref of uses) {
-    const [action, version] = ref.split('@');
+  for (const { action, version, ref } of uses) {
     assert.ok(action in node24, `${ref}: no known Node.js 24 version for this action`);
     assert.ok(Number(version.replace(/^v/, '').split('.')[0]) >= node24[action], `${ref} runs on Node.js 20`);
+  }
+});
+
+test('every action is pinned to a commit SHA, with its version in a comment', () => {
+  // A tag can be moved to other code after review; a commit SHA cannot.
+  for (const { ref, sha, version } of actionRefs()) {
+    assert.match(sha, /^[0-9a-f]{40}$/, `${ref} is not pinned to a commit SHA`);
+    assert.match(version, /^v\d+\.\d+\.\d+$/, `${ref} has no # vX.Y.Z comment`);
+  }
+});
+
+test('the release bump reaches the shell through env, never interpolated into the script', () => {
+  const step = workflow('release.yml').jobs.release.steps.find((s) => /release-it/.test(s.run ?? ''));
+  assert.equal(step.env.BUMP, '${{ inputs.bump }}');
+  assert.doesNotMatch(step.run, /\$\{\{/);
+  for (const name of fs.readdirSync(path.join(root, '.github/workflows'))) {
+    for (const job of Object.values(workflow(name).jobs)) {
+      for (const run of job.steps.map((x) => x.run).filter(Boolean)) {
+        assert.doesNotMatch(run, /\$\{\{\s*(inputs|github\.event|github\.head_ref)/, `${name} interpolates an input into a script`);
+      }
+    }
   }
 });

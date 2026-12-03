@@ -5,8 +5,9 @@ adds the reason behind each fix and what is still open.
 
 ## Status (2026-12-02)
 
-Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), pending store
-review. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before 0.4.4 was uploaded.
+Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), published on the
+Chrome Web Store on 2026-12-02. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before
+0.4.4 was uploaded.
 0.4.0, submitted by hand, was approved by Google on 2026-11-30.
 
 ### ✅ Completed
@@ -18,13 +19,14 @@ review. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before 0.4.4
 - **Store name and tagline** (0.4.1): "Skolto: grep for unanswered Reddit questions"
 - **What's New page** (0.4.3): skolto.app/whats-new lists the latest Features and Bug Fixes, built from `CHANGELOG.md` at site build time
 - **Update badge** (0.4.3): after an update the toolbar icon shows NEW until the popup is opened, and the popup links to What's New
+- **Privacy policy on the session** (2026-12-03): says that scans send the reader's reddit.com cookies to Reddit, so Reddit sees their signed-in account
+- **Hardened workflows** (2026-12-03): every GitHub Action is pinned by commit SHA, and `inputs.bump` and the PR commit SHAs reach the shell through `env`
+- **Dependency updates** (2026-12-03): dev tooling moved up within its major (`vite`, `turbo`, `eslint`, `yaml`, plus `lodash` and `basic-ftp` overrides), taking `pnpm audit` from 23 advisories to 3
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
 
-- **Dependency updates**: `pnpm audit` reports 23 advisories, all in dev tooling (`release-it`, `eslint`, `vite`, `turbo`, `yaml`). None ship in the extension.
-- **Harden the workflows**: pin GitHub Actions by commit SHA, and pass `inputs.bump` to `release-it` through `env` instead of the shell command.
-- **Say it in the privacy policy**: scans send the user's logged-in Reddit cookies, because requests go through their own session.
+- **Move to the next `release-it` major**: `pnpm audit` still reports 3 advisories (`tmp` and an Octokit plugin), all under `release-it` 17 and fixed only by a newer major. They run only in the release job and ship nothing. Try it on a dry run, then on a real release. `eslint` 10 and `commitlint` 21 are also a major behind.
 
 ### 💡 Waiting for demand
 
@@ -64,9 +66,9 @@ Read all extension source, the built package, the manifest, the workflows and `p
 |---|---|---|
 | Post title can trigger the block-page detector and halt scans | Medium | Fixed (`7900546`) |
 | Post permalink not validated before it becomes a link | Low to medium | Fixed (`4f70e60`) |
-| 23 advisories in dev dependencies | Low (dev tooling only) | Open, see Next |
-| Actions pinned by tag; `inputs.bump` interpolated in a shell command | Low | Open, see Next |
-| Scans use the user's logged-in Reddit session | Informational | Open, privacy policy, see Next |
+| 23 advisories in dev dependencies | Low (dev tooling only) | 20 fixed (2026-12-03); 3 open under `release-it` 17, see Next |
+| Actions pinned by tag; `inputs.bump` interpolated in a shell command | Low | Fixed: SHA pins and `env` (2026-12-03) |
+| Scans use the user's logged-in Reddit session | Informational | Fixed: the privacy policy now says it (2026-12-03) |
 
 No issues found in: permissions (`storage`, `alarms`, `scripting`, reddit.com only), output
 handling (no `innerHTML` or `eval`, `textContent` everywhere), network targets (reddit.com only),

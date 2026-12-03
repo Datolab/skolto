@@ -27,6 +27,11 @@ test('the policy makes the claims the store listing makes', () => {
   assert.match(text, /Chrome Web Store User Data Policy/);
 });
 
+test('the policy says scans reach Reddit with the reader\'s own signed-in session', () => {
+  assert.match(text, /sends your reddit\.com cookies to Reddit/i);
+  assert.match(text, /signed-in account/i);
+});
+
 test('the policy names who is responsible and how to reach them', () => {
   assert.match(text, /Datolab LLC/);
   assert.match(policy, /href="https:\/\/github\.com\/Datolab\/skolto\/issues"/);
