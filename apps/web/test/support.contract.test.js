@@ -2,11 +2,11 @@
 // so a new error message can't ship without an explanation here.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { buildSite } from './site-build.js';
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(web, '../..');
@@ -45,10 +45,10 @@ test('the support page sends people to the existing issues before they open one'
 });
 
 test('the site build serves the support page at /support/, linked from the home and privacy pages', () => {
-  execFileSync('npx', ['vite', 'build', '--logLevel', 'error'], { cwd: web, stdio: 'pipe' });
-  assert.ok(fs.existsSync(path.join(web, 'dist/support/index.html')), 'dist/support/index.html is missing');
-  for (const built of ['dist/index.html', 'dist/privacy/index.html']) {
-    assert.match(fs.readFileSync(path.join(web, built), 'utf8'), /href="\/support\/"/, `${built} doesn't link to /support/`);
+  const dist = buildSite();
+  assert.ok(fs.existsSync(path.join(dist, 'support/index.html')), 'support/index.html is missing');
+  for (const built of ['index.html', 'privacy/index.html']) {
+    assert.match(fs.readFileSync(path.join(dist, built), 'utf8'), /href="\/support\/"/, `${built} doesn't link to /support/`);
   }
 });
 
