@@ -3,12 +3,12 @@
 What is done, what is next, and the track of every fix. `CHANGELOG.md` lists every release; this page
 adds the reason behind each fix and what is still open.
 
-## Status (2026-12-02)
+## Status (2026-12-03)
 
-Latest release: **0.4.4** (tag `v0.4.4`, cut by the Release workflow on 2026-12-02), published on the
-Chrome Web Store on 2026-12-02. 0.4.2 was published on 2026-12-01, and 0.4.3 cleared review before
-0.4.4 was uploaded.
-0.4.0, submitted by hand, was approved by Google on 2026-11-30.
+Latest release: **0.4.6** (tag `v0.4.6`, cut by the Release workflow on 2026-12-03), approved by Google
+and published on the Chrome Web Store on 2026-12-03. 0.4.5 was a version bump with no user-facing
+changes. 0.4.4 was published on 2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was
+approved on 2026-11-30.
 
 ### ✅ Completed
 
@@ -51,6 +51,7 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
+| 2026-12-03 | Build the site into its own folder in each web test | Two tests built into `dist/` at once and Vite empties it first, so one could delete the other's pages. It failed the Release workflow's test step, the first run after the release tooling upgrade | `5568b97` | 0.4.6 |
 | 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | 0.4.4 |
 | 2026-12-01 | Accept only Reddit post paths as post links | A permalink was joined onto the Reddit origin unchecked, so a value like `@host/x` changed a link's host. Found in the security audit; Reddit generates these values, so it was defence in depth | `4f70e60` | 0.4.2 |
 | 2026-12-01 | Stop post titles from halting scans | A post titled "too many requests" made a normal listing look like a block page, which aborts the whole scan, so one Reddit user could stop scans for everyone watching that subreddit. Found in the security audit | `7900546` | 0.4.2 |
