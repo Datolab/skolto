@@ -7,6 +7,10 @@ const SECTIONS = [
   { title: 'Fixed', heading: /^Bug Fixes$/ },
 ];
 
+// Work on promo material (videos, banners, store graphics) changes nothing in the extension or the
+// site, so its notes stay off the page.
+const HIDDEN_SCOPES = ['marketing'];
+
 // "* **web:** stop the page ([aad0667](https://…))" → "Stop the page": the scope and the commit
 // link mean nothing to visitors.
 function visitorNote(line) {
@@ -19,6 +23,11 @@ function visitorNote(line) {
   return note.charAt(0).toUpperCase() + note.slice(1);
 }
 
+function isHidden(line) {
+  const scope = /^[*-]\s+\*\*([^*:]+):\*\*/.exec(line)?.[1];
+  return HIDDEN_SCOPES.includes(scope);
+}
+
 function sectionsOf(body) {
   const notes = new Map(SECTIONS.map(({ title }) => [title, []]));
   let current = null;
@@ -26,7 +35,7 @@ function sectionsOf(body) {
     if (line.startsWith('### ')) {
       const name = line.slice(4).replace(/^[^A-Za-z]+/, '').trim();
       current = SECTIONS.find((section) => section.heading.test(name))?.title ?? null;
-    } else if (current && /^[*-]\s+/.test(line)) {
+    } else if (current && /^[*-]\s+/.test(line) && !isHidden(line)) {
       notes.get(current).push(visitorNote(line));
     }
   }
