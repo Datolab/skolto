@@ -16,6 +16,7 @@ const MARKDOWN = `# Changelog
 ### Features
 
 * **web:** add the what's new page ([aad0667](https://github.com/Datolab/skolto/commit/aad0667))
+* **marketing:** add the channel banner ([ab12cd3](https://github.com/Datolab/skolto/commit/ab12cd3))
 
 ### Bug Fixes
 
@@ -24,6 +25,12 @@ const MARKDOWN = `# Changelog
 ### Documentation
 
 * explain the release flow ([cc34de5](https://github.com/Datolab/skolto/commit/cc34de5))
+
+## 0.4.5 (2026-12-04)
+
+### Features
+
+* **marketing:** render the promo video again ([ff00aa1](https://github.com/Datolab/skolto/commit/ff00aa1))
 
 ## [0.4.1](https://github.com/Datolab/skolto/compare/v0.4.0...v0.4.1) (2026-11-30)
 
@@ -53,6 +60,13 @@ test('notes read for visitors: no scope, no commit link, capitalised', () => {
 test('chores and documentation stay off the page, and a release with nothing to show is dropped', () => {
   const versions = parseChangelog(MARKDOWN).map((v) => v.version);
   assert.deepEqual(versions, ['0.5.0', '0.4.0']);
+});
+
+test('notes about marketing material stay off the page, and a release with only those is dropped', () => {
+  const releases = parseChangelog(MARKDOWN);
+  assert.deepEqual(releases[0].sections[0].items, ["Add the what's new page"]);
+  assert.ok(!releases.some((v) => v.version === '0.4.5'));
+  assert.doesNotMatch(renderChangelog(releases), /banner|promo/i);
 });
 
 test('only the newest releases are shown', () => {

@@ -18,6 +18,7 @@ approved on 2026-11-30.
 - **Releases from GitHub Actions** (0.4.1): the Release workflow bumps the version, writes `CHANGELOG.md` and tags; the tag starts the store upload ([ADR-0003](adr/0003-cut-releases-in-github-actions-and-publish-only-from-release-tags.md))
 - **Store name and tagline** (0.4.1): "Skolto: grep for unanswered Reddit questions"
 - **What's New page** (0.4.3): skolto.app/whats-new lists the latest Features and Bug Fixes, built from `CHANGELOG.md` at site build time
+- **Marketing notes off What's New** (2026-12-03): changelog entries scoped `marketing` (videos, banners, graphics) no longer show on the page
 - **Update badge** (0.4.3): after an update the toolbar icon shows NEW until the popup is opened, and the popup links to What's New
 - **Privacy policy on the session** (2026-12-03): says that scans send the reader's reddit.com cookies to Reddit, so Reddit sees their signed-in account
 - **Hardened workflows** (2026-12-03): every GitHub Action is pinned by commit SHA, and `inputs.bump` and the PR commit SHAs reach the shell through `env`
