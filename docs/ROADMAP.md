@@ -52,6 +52,7 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
+| 2026-12-05 | Stop a frozen reddit.com tab from hanging the scan | The fallback that replays a refused request inside a reddit.com tab had no deadline, so a frozen or discarded tab left the scan waiting for ever and the popup on `Scanning…`. Reported as "scanning stuck again" | `bda297a` | next release |
 | 2026-12-05 | Name Reddit's browser check instead of blaming its HTML | Reddit answers some background requests with a 200 page holding a script challenge and no posts. The scan called that changed markup, so the message sent people to report a bug that wasn't one. Found from a popup showing `Couldn't find posts in r/techsupport` | `f8415c7` | next release |
 | 2026-12-03 | Build the site into its own folder in each web test | Two tests built into `dist/` at once and Vite empties it first, so one could delete the other's pages. It failed the Release workflow's test step, the first run after the release tooling upgrade | `5568b97` | 0.4.6 |
 | 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | 0.4.4 |
