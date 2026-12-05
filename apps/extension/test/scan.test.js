@@ -1,0 +1,62 @@
+// The scan runs in an MV3 service worker that Chrome stops when it has been idle for about 30 s, so a
+// long scan has to keep calling the extension API and save what it found as it goes.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const nowIso = (hoursAgo) => new Date(Date.now() - hoursAgo * 3600_000).toISOString();
+const post = (id, hoursAgo) => `<shreddit-post id="t3_${id}" permalink="/r/x/comments/${id}/q/" post-title="How do I ${id}?"
+  author="someone" subreddit-name="x" comment-count="0" score="1" created-timestamp="${nowIso(hoursAgo)}"></shreddit-post>`;
+
+const events = [];
+const store = {
+  settings: { intervalMin: 30, minDelayMs: 1000, retentionHours: 72 },
+  watchlists: [{ id: 'w1', name: 'Test', enabled: true, subreddits: ['aaa', 'bbb'], windowHours: 24, questionsOnly: false,
+    maxReplies: 0, deepCheck: false, minScore: 0, include: '', exclude: '', flairs: '', allowNsfw: false }],
+};
+let onMessage;
+globalThis.chrome = {
+  storage: {
+    local: {
+      get: async () => structuredClone(store),
+      set: async (patch) => { Object.assign(store, structuredClone(patch)); events.push({ type: 'set', patch: structuredClone(patch) }); },
+    },
+    onChanged: { addListener() {} },
+  },
+  action: { setBadgeBackgroundColor: async () => {}, setBadgeText: async () => {} },
+  alarms: { clear: async () => {}, create() {}, onAlarm: { addListener() {} } },
+  runtime: { onInstalled: { addListener() {} }, onStartup: { addListener() {} }, getManifest: () => ({ version: '0' }),
+    onMessage: { addListener: (fn) => { onMessage = fn; } } },
+};
+// One fresh question, and one older than the window so each subreddit's feed ends after its first page.
+globalThis.fetch = async (url) => {
+  const sub = /\/r\/(\w+)\//.exec(url)[1];
+  events.push({ type: 'fetch', sub });
+  return { status: 200, text: async () => post(`${sub}1`, 1) + post(`${sub}2`, 30) };
+};
+await import('../src/background.js');
+
+const scan = () => new Promise((resolve) => onMessage({ type: 'scan' }, {}, resolve));
+
+test('a scan reports in before every request and saves each subreddit as it finishes', async () => {
+  const done = await scan();
+  assert.equal(done.ok, true);
+
+  const fetches = events.filter((e) => e.type === 'fetch');
+  assert.deepEqual(fetches.map((f) => f.sub), ['aaa', 'bbb']);
+
+  // A heartbeat precedes each request.
+  for (const f of fetches) {
+    const before = events.slice(0, events.indexOf(f)).filter((e) => e.type === 'set' && e.patch.status?.running && e.patch.status.heartbeatAt);
+    assert.ok(before.length >= fetches.indexOf(f) + 1, `no heartbeat before the request for r/${f.sub}`);
+  }
+
+  // What r/aaa turned up is saved before r/bbb is requested, so a worker stopped there loses nothing.
+  const bbb = events.indexOf(fetches[1]);
+  const saved = events.slice(0, bbb).some((e) => e.type === 'set' && e.patch.results && 'aaa1' in e.patch.results);
+  assert.ok(saved, 'r/aaa results were not saved before r/bbb was requested');
+});
+
+test('a finished scan is no longer running, and keeps both subreddits\' results', () => {
+  assert.equal(store.status.running, false);
+  assert.deepEqual(Object.keys(store.results).sort(), ['aaa1', 'bbb1']);
+});

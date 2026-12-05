@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchHTML, fetchNew, setMinDelay, setRequestTimeout } from '../src/lib/reddit.js';
+import { fetchHTML, fetchNew, setActivityHook, setMinDelay, setRequestTimeout } from '../src/lib/reddit.js';
 
 test('a request that never answers fails instead of hanging the scan', async () => {
   globalThis.chrome = { tabs: { query: async () => [] } };
@@ -29,4 +29,20 @@ test('a reddit.com tab that never answers fails the request instead of hanging t
   setRequestTimeout(50);
   setMinDelay(1000);
   await assert.rejects(fetchHTML('/r/test/new/'), /Reddit refused the request/);
+});
+
+test('every request reports activity first, so a long scan keeps its heartbeat and its worker awake', async () => {
+  globalThis.chrome = { tabs: { query: async () => [] } };
+  globalThis.fetch = async () => ({ status: 200, text: async () => '<shreddit-post></shreddit-post>' });
+  setRequestTimeout(5000);
+  setMinDelay(1000);
+  let beats = 0;
+  setActivityHook(() => { beats += 1; });
+  try {
+    await fetchHTML('/r/a/new/');
+    await fetchHTML('/r/b/new/');
+  } finally {
+    setActivityHook(null);
+  }
+  assert.equal(beats, 2);
 });
