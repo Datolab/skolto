@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchHTML, setRequestTimeout } from '../src/lib/reddit.js';
+import { fetchHTML, fetchNew, setMinDelay, setRequestTimeout } from '../src/lib/reddit.js';
 
 test('a request that never answers fails instead of hanging the scan', async () => {
   globalThis.chrome = { tabs: { query: async () => [] } };
@@ -9,4 +9,13 @@ test('a request that never answers fails instead of hanging the scan', async () 
   });
   setRequestTimeout(50);
   await assert.rejects(fetchHTML('/r/test/new/'), /Reddit refused the request/);
+});
+
+test('a browser check page stops the scan with its own message, not "Reddit may have changed its HTML"', async () => {
+  const challenge = '<html><form hidden><input name="js_challenge" value="1"/><input name="jsc_token" value="x"/></form></html>';
+  globalThis.chrome = { tabs: { query: async () => [] } };
+  globalThis.fetch = async () => ({ status: 200, text: async () => challenge });
+  setRequestTimeout(5000);
+  setMinDelay(1000);
+  await assert.rejects(fetchNew('techsupport', 24), (e) => e.fatal === true && /browser check/.test(e.message));
 });

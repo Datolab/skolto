@@ -98,3 +98,13 @@ test('parsePosts drops a post whose permalink is not a Reddit post path', () => 
   }
   assert.equal(parsePosts(post('/r/webdev/comments/p1/how/')).length, 1);
 });
+
+// Reddit's browser check: a 200 page with a hidden form that its script fills in and submits.
+const challenge = `<!DOCTYPE html><html><head><title>Reddit</title></head><body><main></main>
+  <form hidden method="GET" action="/r/techsupport/new/"><input type="hidden" name="solution" />
+  <input type="hidden" name="js_challenge" value="1"/><input type="hidden" name="jsc_token" value="2824be10"/></form></body></html>`;
+
+test('detectBlockPage recognises the browser check page, so it is not mistaken for new markup', () => {
+  assert.match(detectBlockPage(challenge), /^Reddit asked for a browser check/);
+  assert.equal(detectBlockPage(`${challenge}<shreddit-post id="t3_a"></shreddit-post>`), null);
+});

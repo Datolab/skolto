@@ -121,6 +121,9 @@ export function detectBlockPage(html) {
   if (/<shreddit-(?:post|comment)[\s>]/.test(html)) return null;
   const head = html.slice(0, 20000).toLowerCase();
   if (head.includes('blocked by network security')) return 'Reddit blocked the request ("network security"). Pausing — try again later or raise the request delay.';
+  // Reddit's browser check: a 200 page whose script fills in a hidden form. A background fetch runs no
+  // script, so it never gets past it, and the page holds no posts.
+  if (head.includes('name="js_challenge"') || head.includes('name="jsc_token"')) return 'Reddit asked for a browser check instead of showing posts. Open a reddit.com tab, let it load, and scan again.';
   if (head.includes('whoa there, pardner') || head.includes('too many requests')) return 'Reddit rate-limited the request. Raise the request delay in settings.';
   return null;
 }
