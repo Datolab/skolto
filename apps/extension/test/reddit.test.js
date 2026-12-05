@@ -19,3 +19,14 @@ test('a browser check page stops the scan with its own message, not "Reddit may 
   setMinDelay(1000);
   await assert.rejects(fetchNew('techsupport', 24), (e) => e.fatal === true && /browser check/.test(e.message));
 });
+
+test('a reddit.com tab that never answers fails the request instead of hanging the scan', async () => {
+  globalThis.chrome = {
+    tabs: { query: async () => [{ id: 7 }] },
+    scripting: { executeScript: () => new Promise(() => {}) },
+  };
+  globalThis.fetch = async () => ({ status: 403, text: async () => '' });
+  setRequestTimeout(50);
+  setMinDelay(1000);
+  await assert.rejects(fetchHTML('/r/test/new/'), /Reddit refused the request/);
+});

@@ -33,7 +33,12 @@ async function fetchViaTab(url) {
   if (!tabs.length) {
     throw new RedditError('Reddit refused the request. Open a reddit.com tab and scan again.', 403);
   }
-  const [{ result }] = await chrome.scripting.executeScript({
+  // A frozen or discarded tab never answers executeScript, and nothing else would end the wait.
+  let timer;
+  const deadline = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new RedditError('Reddit refused the request. Open a reddit.com tab and scan again.', 403)), requestTimeoutMs + Math.min(5000, requestTimeoutMs));
+  });
+  const run = chrome.scripting.executeScript({
     target: { tabId: tabs[0].id },
     func: async (u, timeoutMs) => {
       try {
@@ -45,7 +50,12 @@ async function fetchViaTab(url) {
     },
     args: [url, requestTimeoutMs]
   });
-  return result;
+  try {
+    const [{ result }] = await Promise.race([run, deadline]);
+    return result;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function fetchHTML(path, attempt = 0) {
