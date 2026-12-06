@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Skolto: grep for unanswered Reddit questions",
   "short_name": "Skolto",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "Find unanswered Reddit questions from the last 24 hours across your subreddits. Be the first reply.",
   "homepage_url": "https://skolto.app",
   "permissions": [

@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.7](https://github.com/Datolab/skolto/compare/v0.4.6...v0.4.7) (2026-12-06)
+
+### Features
+
+* **web:** hide marketing notes on the What's New page ([52a6d0c](https://github.com/Datolab/skolto/commit/52a6d0c3253c380e7126707d095eef06f1ec6c15))
+
+### Bug Fixes
+
+* **extension:** keep scans alive and detect dead ones by heartbeat ([a2b5c21](https://github.com/Datolab/skolto/commit/a2b5c216149665b1e498d0ce6c95f98a3d75ef77))
+* **extension:** name Reddit's browser check instead of blaming its HTML ([f8415c7](https://github.com/Datolab/skolto/commit/f8415c7789263caea3516d5b9f7f97d3f7cdf9bf))
+* **extension:** stop a frozen reddit.com tab from hanging the scan ([bda297a](https://github.com/Datolab/skolto/commit/bda297abffc94fdec75c868a29be2bee8aec98bf))
+
 ## [0.4.6](https://github.com/Datolab/skolto/compare/v0.4.5...v0.4.6) (2026-12-03)
 
 ### Features
