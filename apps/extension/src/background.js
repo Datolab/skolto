@@ -1,5 +1,5 @@
 import { basicMatch, countRealReplies, normalizeSub } from './lib/filters.js';
-import { fetchNew, fetchComments, fetchHTML, setMinDelay } from './lib/reddit.js';
+import { setActivityHook, fetchNew, fetchComments, fetchHTML, setMinDelay } from './lib/reddit.js';
 import { parsePosts, parseComments, findMorePostsPath, buildMorePostsPath, findCommentLoaderPath, buildCommentsPath } from './lib/html.js';
 import { getState, ensureDefaults } from './lib/storage.js';
 import { badgeFor, unseenVersionAfter } from './lib/whats-new.js';
@@ -52,55 +52,65 @@ async function scanAll() {
   const errors = [];
   let checked = 0;
   const startedAt = Date.now();
-  await chrome.storage.local.set({ status: { ...state.status, running: true, startedAt } });
+  // Chrome stops an idle service worker after about 30 s, so a long scan keeps calling the storage API:
+  // before every request (the heartbeat the popup judges it by) and after every subreddit (so a scan that
+  // dies keeps what it found).
+  const running = () => ({ ...state.status, running: true, startedAt, heartbeatAt: Date.now() });
+  await chrome.storage.local.set({ status: running() });
+  setActivityHook(() => chrome.storage.local.set({ status: running() }));
 
-  scan: for (const wl of watchlists.filter(w => w.enabled)) {
-    for (const rawSub of wl.subreddits) {
-      const sub = normalizeSub(rawSub);
-      if (!sub) continue;
-      let posts;
-      try {
-        posts = await fetchNew(sub, wl.windowHours, nowSec);
-      } catch (e) {
-        errors.push(`r/${sub}: ${e.message}`);
-        if (e.fatal) break scan;
-        continue;
-      }
-      for (const post of posts) {
-        checked++;
-        if (dismissed[post.id]) continue;
-        const existing = results[post.id];
+  try {
+    scan: for (const wl of watchlists.filter(w => w.enabled)) {
+      for (const rawSub of wl.subreddits) {
+        const sub = normalizeSub(rawSub);
+        if (!sub) continue;
+        let posts;
+        try {
+          posts = await fetchNew(sub, wl.windowHours, nowSec);
+        } catch (e) {
+          errors.push(`r/${sub}: ${e.message}`);
+          if (e.fatal) break scan;
+          continue;
+        }
+        for (const post of posts) {
+          checked++;
+          if (dismissed[post.id]) continue;
+          const existing = results[post.id];
 
-        if (!basicMatch(post, wl, nowSec)) {
-          // Previously matched but now answered/changed for this watchlist → drop it.
-          if (existing?.watchlists.includes(wl.id)) {
+          if (!basicMatch(post, wl, nowSec)) {
+            // Previously matched but now answered/changed for this watchlist → drop it.
+            if (existing?.watchlists.includes(wl.id)) {
+              existing.watchlists = existing.watchlists.filter(id => id !== wl.id);
+              if (!existing.watchlists.length) delete results[post.id];
+            }
+            continue;
+          }
+
+          let replies = post.num_comments;
+          if (wl.deepCheck && post.num_comments > 0) {
+            try {
+              const comments = await fetchComments(post);
+              // null = comment tree not loadable; fall back to the raw count (conservative).
+              replies = comments ? countRealReplies(comments, post.author) : post.num_comments;
+            } catch (e) {
+              errors.push(`comments ${post.id}: ${e.message}`);
+              if (e.fatal) break scan;
+              continue;
+            }
+          }
+
+          if (replies <= wl.maxReplies) {
+            results[post.id] = toResult(post, wl, replies, existing);
+          } else if (existing) {
             existing.watchlists = existing.watchlists.filter(id => id !== wl.id);
             if (!existing.watchlists.length) delete results[post.id];
           }
-          continue;
         }
-
-        let replies = post.num_comments;
-        if (wl.deepCheck && post.num_comments > 0) {
-          try {
-            const comments = await fetchComments(post);
-            // null = comment tree not loadable; fall back to the raw count (conservative).
-            replies = comments ? countRealReplies(comments, post.author) : post.num_comments;
-          } catch (e) {
-            errors.push(`comments ${post.id}: ${e.message}`);
-            if (e.fatal) break scan;
-            continue;
-          }
-        }
-
-        if (replies <= wl.maxReplies) {
-          results[post.id] = toResult(post, wl, replies, existing);
-        } else if (existing) {
-          existing.watchlists = existing.watchlists.filter(id => id !== wl.id);
-          if (!existing.watchlists.length) delete results[post.id];
-        }
+        await chrome.storage.local.set({ results, status: running() });
       }
     }
+  } finally {
+    setActivityHook(null);
   }
 
   // Prune old results and dismissed entries.

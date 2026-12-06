@@ -27,7 +27,7 @@ approved on 2026-11-30.
 
 ### 🚧 Next
 
-- Nothing queued.
+- **Scan in slices**: give each scan a time or request budget, remember where it stopped (watchlist, subreddit, page) and let the next alarm continue. Large watchlists take many minutes, and slices keep the load on Reddit predictable and each run short.
 
 ### 💡 Waiting for demand
 
@@ -52,6 +52,9 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
+| 2026-12-05 | Keep scans alive and detect dead ones by heartbeat | Chrome stops an idle service worker after about 30 s and a scan wrote to storage only at its start and end, so a scan longer than that could be stopped, leave `running: true` and save nothing. The popup then showed `Scanning…` for up to ten minutes. Scans now report in before every request, save each subreddit as it finishes, and count as dead after three quiet minutes; the popup rechecks on a timer. From a written analysis of "scanning stuck again"; the worker stop itself was not reproduced in a browser | `a2b5c21` | next release |
+| 2026-12-05 | Stop a frozen reddit.com tab from hanging the scan | The fallback that replays a refused request inside a reddit.com tab had no deadline, so a frozen or discarded tab left the scan waiting for ever and the popup on `Scanning…`. Reported as "scanning stuck again" | `bda297a` | next release |
+| 2026-12-05 | Name Reddit's browser check instead of blaming its HTML | Reddit answers some background requests with a 200 page holding a script challenge and no posts. The scan called that changed markup, so the message sent people to report a bug that wasn't one. Found from a popup showing `Couldn't find posts in r/techsupport` | `f8415c7` | next release |
 | 2026-12-03 | Build the site into its own folder in each web test | Two tests built into `dist/` at once and Vite empties it first, so one could delete the other's pages. It failed the Release workflow's test step, the first run after the release tooling upgrade | `5568b97` | 0.4.6 |
 | 2026-12-01 | Always link to What's New from the popup and the options page | After an update the only link was a line shown until the popup closed, so anyone who missed it had no way back to the page. Reported after 0.4.3 | `2009cb4` | 0.4.4 |
 | 2026-12-01 | Accept only Reddit post paths as post links | A permalink was joined onto the Reddit origin unchecked, so a value like `@host/x` changed a link's host. Found in the security audit; Reddit generates these values, so it was defence in depth | `4f70e60` | 0.4.2 |

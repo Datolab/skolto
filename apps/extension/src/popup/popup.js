@@ -4,6 +4,7 @@ import { WHATS_NEW_URL } from '../lib/whats-new.js';
 
 const $ = sel => document.querySelector(sel);
 let markedSeen = false;
+let scanShown = false; // the popup is showing "Scanning…"
 let updatedTo = null; // the version announced by the badge, kept for this popup session
 const unseenAtOpen = new Set();
 
@@ -57,7 +58,8 @@ async function render() {
 
   const s = $('#status');
   s.replaceChildren();
-  if (isScanRunning(status)) s.append('Scanning…');
+  scanShown = isScanRunning(status);
+  if (scanShown) s.append('Scanning…');
   else if (status.lastScanAt) {
     s.append(`Last scan ${ago(status.lastScanAt / 1000)} · ${status.checked ?? 0} posts checked · ${items.length} shown`);
   } else s.append('Not scanned yet.');
@@ -84,11 +86,24 @@ async function dismiss(id) {
 
 $('#scan').onclick = async () => {
   $('#scan').disabled = true;
-  await chrome.runtime.sendMessage({ type: 'scan' });
+  // The worker can be stopped mid-scan, which rejects this; show what storage says instead of staying disabled.
+  try { await chrome.runtime.sendMessage({ type: 'scan' }); } catch { /* worker stopped */ }
+  render();
 };
 $('#options').onclick = () => chrome.runtime.openOptionsPage();
 $('#wl-filter').onchange = render;
 
 let pending;
-chrome.storage.onChanged.addListener(() => { clearTimeout(pending); pending = setTimeout(render, 100); });
+// A running scan writes its heartbeat before every request; that alone changes nothing on screen.
+const heartbeatOnly = (changes) => {
+  const keys = Object.keys(changes);
+  return keys.length === 1 && keys[0] === 'status' && changes.status.oldValue?.running && changes.status.newValue?.running;
+};
+chrome.storage.onChanged.addListener((changes) => {
+  if (heartbeatOnly(changes)) return;
+  clearTimeout(pending);
+  pending = setTimeout(render, 100);
+});
 render();
+// "Scanning…" depends on the clock too: a scan that went quiet must clear without any storage change.
+setInterval(() => { if (scanShown) render(); }, 15_000);
