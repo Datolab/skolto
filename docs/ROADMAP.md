@@ -27,6 +27,7 @@ approved on 2026-11-30.
 
 ### 🚧 Next
 
+- **Real-page fixtures** (parsing robustness, stage 1): saved and scrubbed Reddit pages that the parser is tested against, so a markup change fails a test before it breaks a scan. The harness and the first page (Reddit's browser check) are in; a listing, a post with comments and an empty subreddit are still to be saved from Diagnostics ([how](../apps/extension/test/fixtures/README.md)). Stage 2 is a scan-time check that names a markup change instead of reporting zero posts; stage 3, parsing with `DOMParser` in an offscreen document, only if the regex parser keeps breaking.
 - **Scan in slices**: give each scan a time or request budget, remember where it stopped (watchlist, subreddit, page) and let the next alarm continue. Large watchlists take many minutes, and slices keep the load on Reddit predictable and each run short.
 
 ### 💡 Waiting for demand
