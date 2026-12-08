@@ -1,0 +1,6 @@
+{
+  "note": "Reddit's browser check, served to a request without a signed-in browser session, 2026-12-05",
+  "posts": 0,
+  "morePosts": false,
+  "block": "^Reddit asked for a browser check"
+}
