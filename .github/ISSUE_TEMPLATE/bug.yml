@@ -24,6 +24,7 @@ body:
         - No unanswered posts yet
         - Reddit refused the request. Open a reddit.com tab and scan again.
         - Reddit blocked the request ("network security"). Pausing — try again later or raise the request delay.
+        - "Private community: r/…. Skolto can only read public communities, so remove it from your watchlist."
         - Reddit asked for a browser check instead of showing posts. Open a reddit.com tab, let it load, and scan again.
         - Reddit rate-limited the request. Raise the request delay in settings.
         - Couldn't find posts in r/… page markup — Reddit may have changed its HTML.
