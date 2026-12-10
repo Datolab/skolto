@@ -106,7 +106,10 @@ export async function fetchNew(sub, windowHours, nowSec = Date.now() / 1000) {
       break; // a "more posts" page failed: keep what we have
     }
     const posts = parsePosts(html);
-    if (page === 0 && posts.length === 0 && !/no posts|be the first/i.test(html)) {
+    if (page === 0 && posts.length === 0 && /<protected-community-modal\b[^>]*subreddit-type="private"/.test(html)) {
+      throw new RedditError(`Private community: r/${sub}. Skolto can only read public communities, so remove it from your watchlist.`, 200);
+    }
+    if (page === 0 && posts.length === 0 && !/no posts|any posts yet|be the first/i.test(html)) {
       throw new RedditError(`Couldn't find posts in r/${sub} page markup — Reddit may have changed its HTML.`, 200);
     }
     const before = byId.size;

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { fetchHTML, fetchNew, setActivityHook, setMinDelay, setRequestTimeout } from '../src/lib/reddit.js';
 
 test('a request that never answers fails instead of hanging the scan', async () => {
@@ -45,4 +46,22 @@ test('every request reports activity first, so a long scan keeps its heartbeat a
     setActivityHook(null);
   }
   assert.equal(beats, 2);
+});
+
+test('an empty subreddit is an empty result, not a "markup changed" error', async () => {
+  const html = fs.readFileSync(new URL('./fixtures/pages/empty-subreddit.html', import.meta.url), 'utf8');
+  globalThis.chrome = { tabs: { query: async () => [] } };
+  globalThis.fetch = async () => ({ status: 200, text: async () => html });
+  setRequestTimeout(5000);
+  setMinDelay(1000);
+  assert.deepEqual(await fetchNew('emptyhc', 24), []);
+});
+
+test('a private subreddit is named as private, not reported as changed markup', async () => {
+  const html = fs.readFileSync(new URL('./fixtures/pages/private-subreddit.html', import.meta.url), 'utf8');
+  globalThis.chrome = { tabs: { query: async () => [] } };
+  globalThis.fetch = async () => ({ status: 200, text: async () => html });
+  setRequestTimeout(5000);
+  setMinDelay(1000);
+  await assert.rejects(fetchNew('asas', 24), (e) => !e.fatal && /^Private community: r\/asas\./.test(e.message));
 });
