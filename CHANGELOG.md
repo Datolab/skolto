@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.8](https://github.com/Datolab/skolto/compare/v0.4.7...v0.4.8) (2026-12-10)
+
+### Bug Fixes
+
+* **extension:** recognise empty and private subreddits ([2ec430d](https://github.com/Datolab/skolto/commit/2ec430d1dc67ba908fc2ca60f39e8a69ece54ae1))
+
 ## [0.4.7](https://github.com/Datolab/skolto/compare/v0.4.6...v0.4.7) (2026-12-06)
 
 ### Features
