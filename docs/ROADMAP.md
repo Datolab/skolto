@@ -5,9 +5,10 @@ adds the reason behind each fix and what is still open.
 
 ## Status (2026-12-10)
 
-Latest release: **0.4.7** (tag `v0.4.7`, cut by the Release workflow on 2026-12-06), uploaded to the
-Chrome Web Store and pending review. 0.4.6 was approved and published on 2026-12-03, 0.4.4 on
-2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on 2026-11-30.
+Latest release: **0.4.8** (tag `v0.4.8`, cut by the Release workflow on 2026-12-10), uploaded to the
+Chrome Web Store and pending review. 0.4.7 was published on 2026-12-10,
+0.4.6 on 2026-12-03, 0.4.4 on 2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was
+approved on 2026-11-30.
 
 ### ✅ Completed
 
@@ -52,7 +53,7 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
-| 2026-12-10 | Treat an empty subreddit as empty, and name a private one | Reddit's empty-community page says "This community doesn't have any posts yet"; the scan only recognised "no posts" or "be the first", so an empty subreddit showed `Couldn't find posts… Reddit may have changed its HTML`. A private community, which Reddit shows with no posts and a membership gate, got the same message. Both found by saving real pages as fixtures | `2ec430d` | next release |
+| 2026-12-10 | Treat an empty subreddit as empty, and name a private one | Reddit's empty-community page says "This community doesn't have any posts yet"; the scan only recognised "no posts" or "be the first", so an empty subreddit showed `Couldn't find posts… Reddit may have changed its HTML`. A private community, which Reddit shows with no posts and a membership gate, got the same message. Both found by saving real pages as fixtures | `2ec430d` | 0.4.8 |
 | 2026-12-05 | Keep scans alive and detect dead ones by heartbeat | Chrome stops an idle service worker after about 30 s and a scan wrote to storage only at its start and end, so a scan longer than that could be stopped, leave `running: true` and save nothing. The popup then showed `Scanning…` for up to ten minutes. Scans now report in before every request, save each subreddit as it finishes, and count as dead after three quiet minutes; the popup rechecks on a timer. From a written analysis of "scanning stuck again"; the worker stop itself was not reproduced in a browser | `a2b5c21` | 0.4.7 |
 | 2026-12-05 | Stop a frozen reddit.com tab from hanging the scan | The fallback that replays a refused request inside a reddit.com tab had no deadline, so a frozen or discarded tab left the scan waiting for ever and the popup on `Scanning…`. Reported as "scanning stuck again" | `bda297a` | 0.4.7 |
 | 2026-12-05 | Name Reddit's browser check instead of blaming its HTML | Reddit answers some background requests with a 200 page holding a script challenge and no posts. The scan called that changed markup, so the message sent people to report a bug that wasn't one. Found from a popup showing `Couldn't find posts in r/techsupport` | `f8415c7` | 0.4.7 |
