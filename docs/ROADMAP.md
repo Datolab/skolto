@@ -3,12 +3,11 @@
 What is done, what is next, and the track of every fix. `CHANGELOG.md` lists every release; this page
 adds the reason behind each fix and what is still open.
 
-## Status (2026-12-10)
+## Status (2026-12-11)
 
-Latest release: **0.4.8** (tag `v0.4.8`, cut by the Release workflow on 2026-12-10), uploaded to the
-Chrome Web Store and pending review. 0.4.7 was published on 2026-12-10,
-0.4.6 on 2026-12-03, 0.4.4 on 2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was
-approved on 2026-11-30.
+Latest release: **0.4.8** (tag `v0.4.8`, cut by the Release workflow on 2026-12-10), approved and
+published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03, 0.4.4 on 2026-12-02,
+0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on 2026-11-30.
 
 ### ✅ Completed
 
