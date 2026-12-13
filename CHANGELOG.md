@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0](https://github.com/Datolab/skolto/compare/v0.4.8...v0.5.0) (2026-12-13)
+
+### Features
+
+* **extension:** keep new posts new until you open them ([9547894](https://github.com/Datolab/skolto/commit/9547894798312f3255531d0598b44d90fa695462))
+
 ## [0.4.8](https://github.com/Datolab/skolto/compare/v0.4.7...v0.4.8) (2026-12-10)
 
 ### Bug Fixes
