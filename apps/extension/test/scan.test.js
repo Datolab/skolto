@@ -60,3 +60,13 @@ test('a finished scan is no longer running, and keeps both subreddits\' results'
   assert.equal(store.status.running, false);
   assert.deepEqual(Object.keys(store.results).sort(), ['aaa1', 'bbb1']);
 });
+
+test('a rescan keeps which posts were opened and which were marked answered', async () => {
+  store.results.aaa1 = { ...store.results.aaa1, openedAt: 111, answeredAt: 222 };
+  store.results.bbb1 = { ...store.results.bbb1, openedAt: 333 };
+  await scan();
+  assert.equal(store.results.aaa1.openedAt, 111);
+  assert.equal(store.results.aaa1.answeredAt, 222);
+  assert.equal(store.results.bbb1.openedAt, 333);
+  assert.equal(store.results.bbb1.answeredAt, undefined);
+});

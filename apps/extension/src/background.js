@@ -3,6 +3,7 @@ import { setActivityHook, fetchNew, fetchComments, fetchHTML, setMinDelay } from
 import { parsePosts, parseComments, findMorePostsPath, buildMorePostsPath, findCommentLoaderPath, buildCommentsPath } from './lib/html.js';
 import { getState, ensureDefaults } from './lib/storage.js';
 import { badgeFor, unseenVersionAfter } from './lib/whats-new.js';
+import { newCount, migrateSeen } from './lib/post-state.js';
 
 const ALARM = 'skolto-scan';
 const LEGACY_ALARMS = ['threadscout-scan'];
@@ -17,8 +18,7 @@ async function scheduleAlarm() {
 
 async function updateBadge(results) {
   const { unseenVersion } = await getState();
-  const unseenResults = Object.values(results).filter(r => !r.seen).length;
-  const { text, color } = badgeFor({ unseenResults, unseenVersion });
+  const { text, color } = badgeFor({ unseenResults: newCount(results), unseenVersion });
   await chrome.action.setBadgeBackgroundColor({ color });
   await chrome.action.setBadgeText({ text });
 }
@@ -38,7 +38,8 @@ function toResult(post, wl, realReplies, existing) {
     snippet: (post.selftext || '').slice(0, 280),
     watchlists: Array.from(new Set([...(existing?.watchlists || []), wl.id])),
     foundAt: existing?.foundAt || Date.now(),
-    seen: existing?.seen || false
+    openedAt: existing?.openedAt,
+    answeredAt: existing?.answeredAt
   };
 }
 
@@ -147,6 +148,7 @@ function runScan() {
 
 chrome.runtime.onInstalled.addListener(async details => {
   await ensureDefaults();
+  await chrome.storage.local.set({ results: migrateSeen((await getState()).results) });
   await scheduleAlarm();
   const unseen = unseenVersionAfter(details, chrome.runtime.getManifest().version);
   if (unseen) await chrome.storage.local.set({ whatsNewUnseen: unseen });

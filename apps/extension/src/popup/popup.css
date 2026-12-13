@@ -12,12 +12,17 @@ select, button { font: inherit; padding: 3px 8px; border-radius: 6px; border: 1p
 #status .err { color: #c0392b; }
 ul { list-style: none; margin: 0; padding: 0; }
 li { padding: 8px 10px; border-bottom: 1px solid var(--line); position: relative; }
-li.unseen { border-left: 3px solid var(--accent); }
-li a { color: inherit; font-weight: 600; text-decoration: none; display: block; padding-right: 22px; }
+li.new { border-left: 3px solid var(--accent); }
+li.opened a, li.answered a { font-weight: 400; opacity: .7; }
+li.answered { opacity: .6; }
+li.answered a { text-decoration: line-through; }
+li a { color: inherit; font-weight: 600; text-decoration: none; display: block; padding-right: 48px; }
 li a:hover { text-decoration: underline; }
 .meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
 .snippet { font-size: 12px; margin-top: 4px; opacity: .85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.dismiss { position: absolute; top: 6px; right: 6px; border: none; padding: 0 5px; color: var(--muted); }
+.dismiss, .answer { position: absolute; top: 6px; right: 6px; border: none; padding: 0 5px; color: var(--muted); }
+.answer { right: 28px; }
+li.answered .answer { color: #2e9e4f; }
 #empty { padding: 20px; text-align: center; color: var(--muted); }
 footer { padding: 6px 10px; font-size: 11px; color: var(--muted); text-align: right; border-top: 1px solid var(--line); }
 footer a { color: inherit; }

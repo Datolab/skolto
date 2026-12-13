@@ -1,12 +1,11 @@
 import { getState } from '../lib/storage.js';
 import { isScanRunning } from '../lib/status.js';
 import { WHATS_NEW_URL } from '../lib/whats-new.js';
+import { postState, withOpened, withAnswered } from '../lib/post-state.js';
 
 const $ = sel => document.querySelector(sel);
-let markedSeen = false;
 let scanShown = false; // the popup is showing "Scanning…"
 let updatedTo = null; // the version announced by the badge, kept for this popup session
-const unseenAtOpen = new Set();
 
 function ago(sec) {
   const m = Math.floor((Date.now() / 1000 - sec) / 60);
@@ -43,15 +42,21 @@ async function render() {
     .sort((a, b) => b.created_utc - a.created_utc);
 
   $('#list').replaceChildren(...items.map(r => {
-    const li = el('li', { className: (!r.seen || unseenAtOpen.has(r.id)) ? 'unseen' : '' },
-      el('a', { href: r.permalink, target: '_blank', textContent: r.title }),
+    const state = postState(r);
+    const link = el('a', { href: r.permalink, target: '_blank', textContent: r.title });
+    // A middle click opens the post too, and fires auxclick instead of click.
+    link.onclick = link.onauxclick = () => change(r.id, withOpened);
+    const li = el('li', { className: state },
+      link,
       el('div', { className: 'meta', textContent:
-        `r/${r.subreddit} · ${ago(r.created_utc)} · ${r.score} pts · ${r.realReplies} real replies${r.flair ? ' · ' + r.flair : ''}` }),
+        `r/${r.subreddit} · ${ago(r.created_utc)} · ${r.score} pts · ${r.realReplies} real replies${r.flair ? ' · ' + r.flair : ''}${state === 'answered' ? ' · Answered' : ''}` }),
       r.snippet ? el('div', { className: 'snippet', textContent: r.snippet }) : ''
     );
+    const done = el('button', { className: 'answer', title: state === 'answered' ? 'Not answered after all' : 'Mark as answered', textContent: '✓' });
+    done.onclick = () => change(r.id, withAnswered);
     const x = el('button', { className: 'dismiss', title: 'Dismiss', textContent: '✕' });
     x.onclick = () => dismiss(r.id);
-    li.append(x);
+    li.append(done, x);
     return li;
   }));
   $('#empty').hidden = items.length > 0;
@@ -65,16 +70,14 @@ async function render() {
   } else s.append('Not scanned yet.');
   for (const e of status.errors || []) s.append(el('div', { className: 'err', textContent: e }));
   $('#scan').disabled = isScanRunning(status);
+}
 
-  if (!markedSeen) {
-    markedSeen = true;
-    const unseen = Object.values(results).some(r => !r.seen);
-    if (unseen) {
-      for (const r of Object.values(results)) { if (!r.seen) unseenAtOpen.add(r.id); r.seen = true; }
-      // Keep highlight for this popup session; storage update clears the badge.
-      chrome.storage.local.set({ results });
-    }
-  }
+// Read the latest results, change one post, write them back: a scan may have saved since this popup drew.
+async function change(id, update) {
+  const { results } = await getState();
+  if (!results[id]) return;
+  results[id] = update(results[id], Date.now());
+  await chrome.storage.local.set({ results });
 }
 
 async function dismiss(id) {
