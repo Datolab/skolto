@@ -3,11 +3,12 @@
 What is done, what is next, and the track of every fix. `CHANGELOG.md` lists every release; this page
 adds the reason behind each fix and what is still open.
 
-## Status (2026-12-11)
+## Status (2026-12-13)
 
-Latest release: **0.4.8** (tag `v0.4.8`, cut by the Release workflow on 2026-12-10), approved and
-published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03, 0.4.4 on 2026-12-02,
-0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on 2026-11-30.
+Latest release: **0.5.0** (tag `v0.5.0`, cut by the Release workflow on 2026-12-13), uploaded to the
+Chrome Web Store and pending review. 0.4.8 was published on 2026-12-11, 0.4.7 on 2026-12-10, 0.4.6 on
+2026-12-03, 0.4.4 on 2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on
+2026-11-30.
 
 ### ✅ Completed
 
@@ -22,6 +23,7 @@ published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03,
 - **Privacy policy on the session** (2026-12-03): says that scans send the reader's reddit.com cookies to Reddit, so Reddit sees their signed-in account
 - **Hardened workflows** (2026-12-03): every GitHub Action is pinned by commit SHA, and `inputs.bump` and the PR commit SHAs reach the shell through `env`
 - **Dependency updates** (2026-12-03): dev tooling updated, `release-it`, `commitlint` and `eslint` each moved up a major, taking `pnpm audit` from 23 advisories to none. A local release run in a throwaway clone produced the same changelog format
+- **New, opened and answered posts** (0.5.0): a post stays new, with its orange bar and a place in the toolbar count, until it is clicked; then it is opened, and a ✓ button marks it answered. Opening the popup no longer clears them.
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
