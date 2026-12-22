@@ -70,3 +70,22 @@ test('a rescan keeps which posts were opened and which were marked answered', as
   assert.equal(store.results.bbb1.openedAt, 333);
   assert.equal(store.results.bbb1.answeredAt, undefined);
 });
+
+test('a mark or a dismissal made while a scan runs survives it', async () => {
+  delete store.results.aaa1.answeredAt;
+  delete store.dismissed;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    // The popup writes while the scan waits for r/aaa.
+    if (url.includes('/r/aaa/')) {
+      store.results.aaa1.answeredAt = 444;
+      delete store.results.bbb1;
+      store.dismissed = { bbb1: Date.now() };
+    }
+    return realFetch(url);
+  };
+  try { await scan(); } finally { globalThis.fetch = realFetch; }
+  assert.equal(store.results.aaa1.answeredAt, 444);
+  assert.ok(!('bbb1' in store.results), 'the dismissed post came back');
+  assert.ok('bbb1' in store.dismissed, 'the dismissal was lost');
+});

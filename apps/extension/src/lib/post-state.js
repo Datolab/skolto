@@ -28,6 +28,16 @@ export function newCount(results) {
   return Object.values(results).filter((r) => postState(r) === 'new').length;
 }
 
+/** The scan's results with the marks and dismissals the popup saved while the scan was running. */
+export function keepMarks(results, saved) {
+  return Object.fromEntries(Object.entries(results)
+    .filter(([id]) => !saved.dismissed[id])
+    .map(([id, r]) => {
+      const current = saved.results[id];
+      return [id, current ? { ...r, openedAt: current.openedAt, answeredAt: current.answeredAt } : r];
+    }));
+}
+
 /** Posts the earlier popup had marked seen become opened, so an update does not relight them. */
 export function migrateSeen(results) {
   return Object.fromEntries(Object.entries(results).map(([id, { seen, ...rest }]) => [
