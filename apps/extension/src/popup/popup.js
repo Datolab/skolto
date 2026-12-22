@@ -1,6 +1,7 @@
 import { getState } from '../lib/storage.js';
 import { isScanRunning } from '../lib/status.js';
 import { WHATS_NEW_URL } from '../lib/whats-new.js';
+import { logMarks } from '../lib/activity.js';
 import { postState, withOpened, withAnswered } from '../lib/post-state.js';
 
 const $ = sel => document.querySelector(sel);
@@ -74,10 +75,10 @@ async function render() {
 
 // Read the latest results, change one post, write them back: a scan may have saved since this popup drew.
 async function change(id, update) {
-  const { results } = await getState();
+  const { results, activity } = await getState();
   if (!results[id]) return;
   results[id] = update(results[id], Date.now());
-  await chrome.storage.local.set({ results });
+  await chrome.storage.local.set({ results, activity: logMarks(activity, results[id]) });
 }
 
 async function dismiss(id) {

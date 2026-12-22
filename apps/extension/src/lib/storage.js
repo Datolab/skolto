@@ -11,6 +11,7 @@ export function newWatchlist(overrides = {}) {
     enabled: true,
     subreddits: [],
     windowHours: 24,
+    minAgeHours: 0,       // only posts that have waited at least this long
     questionsOnly: true,
     maxReplies: 0,        // 0 = fully unanswered
     deepCheck: true,      // fetch comments to ignore OP/bot/removed replies
@@ -28,12 +29,13 @@ export const DEFAULT_WATCHLISTS = () => [
 ];
 
 export async function getState() {
-  const s = await chrome.storage.local.get(['settings', 'watchlists', 'results', 'dismissed', 'status', 'whatsNewUnseen']);
+  const s = await chrome.storage.local.get(['settings', 'watchlists', 'results', 'dismissed', 'activity', 'status', 'whatsNewUnseen']);
   return {
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}) },
-    watchlists: s.watchlists || [],
+    watchlists: (s.watchlists || []).map(w => ({ minAgeHours: 0, ...w })),
     results: s.results || {},
     dismissed: s.dismissed || {},
+    activity: s.activity || {},
     status: s.status || {},
     unseenVersion: s.whatsNewUnseen || null
   };

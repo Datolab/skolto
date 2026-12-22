@@ -1,5 +1,6 @@
 import { getState, newWatchlist } from '../lib/storage.js';
-import { normalizeSub } from '../lib/filters.js';
+import { normalizeSub, waitProblem } from '../lib/filters.js';
+import { homeBase } from '../lib/activity.js';
 
 const $ = s => document.querySelector(s);
 const SETTINGS_KEYS = ['intervalMin', 'minDelayMs', 'retentionHours'];
@@ -47,8 +48,49 @@ function collect() {
       else wl[k] = input.value.trim();
     }
     wl.windowHours = Math.min(168, Math.max(1, wl.windowHours || 24));
+    wl.minAgeHours = Math.max(0, wl.minAgeHours);
     return wl;
   });
+}
+
+/** Points at the first watchlist whose wait can never match, using the browser's own field message. */
+function waitsAreValid(retentionHours) {
+  for (const wl of watchlists) {
+    const input = document.querySelector(`fieldset.wl[data-id="${CSS.escape(wl.id)}"] [data-k="minAgeHours"]`);
+    const problem = waitProblem(wl, retentionHours);
+    input.setCustomValidity(problem);
+    if (problem) {
+      $('#saved').textContent = '';
+      input.reportValidity();
+      return false;
+    }
+  }
+  return true;
+}
+
+async function renderHomeBase() {
+  const { activity, watchlists: saved } = await getState();
+  const watched = saved.filter(w => w.enabled).flatMap(w => w.subreddits.map(normalizeSub)).filter(Boolean);
+  const rows = homeBase(activity, watched, Date.now());
+  $('#home-base tbody').replaceChildren(...rows.map(r => {
+    const tr = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.append(`r/${r.sub}`);
+    if (r.considerDropping) {
+      const note = document.createElement('small');
+      note.textContent = 'No answers yet. Consider dropping it.';
+      name.append(note);
+    }
+    tr.append(name, ...[r.found, r.opened, r.answered].map(n => {
+      const td = document.createElement('td');
+      td.textContent = n;
+      return td;
+    }));
+    return tr;
+  }));
+  $('#home-base table').hidden = rows.length === 0;
+  $('#home-base-empty').hidden = rows.length > 0;
 }
 
 async function load() {
@@ -70,6 +112,7 @@ $('#save').onclick = async () => {
   settings.intervalMin = Math.max(5, settings.intervalMin || 30);
   settings.minDelayMs = Math.max(1000, settings.minDelayMs || 2500);
   settings.retentionHours = Math.max(1, settings.retentionHours || 72);
+  if (!waitsAreValid(settings.retentionHours)) return;
   await chrome.storage.local.set({ settings, watchlists });
   $('#saved').textContent = 'Saved ✓';
   setTimeout(() => ($('#saved').textContent = ''), 2000);
@@ -150,4 +193,9 @@ $('#diag-dl').onclick = () => {
   if (diag.postHtml) save(`skolto-${diag.sub}-post.html`, diag.postHtml);
 };
 
+chrome.storage.onChanged.addListener(changes => {
+  if (changes.activity || changes.watchlists) renderHomeBase();
+});
+
 load();
+renderHomeBase();

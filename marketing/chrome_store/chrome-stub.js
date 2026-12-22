@@ -47,9 +47,18 @@
     }),
   ].map((r) => [r.id, r]));
 
+  // Fourteen days of the home base log: [subreddit, found, opened, answered].
+  const activity = Object.fromEntries([
+    ['selfhosted', 31, 14, 9], ['css', 12, 7, 4], ['webdev', 48, 11, 3],
+    ['docker', 17, 4, 1], ['learnprogramming', 63, 5, 0],
+  ].flatMap(([sub, found, opened, answered]) => Array.from({ length: found }, (_, i) => [`${sub}-${i}`, {
+    sub, foundAt: now - (i % 13) * 864e5,
+    ...(i < opened && { openedAt: now }), ...(i < answered && { answeredAt: now }),
+  }])));
+
   const store = {
     settings: { intervalMin: 30, minDelayMs: 2500, retentionHours: 72 },
-    watchlists, results, dismissed: {},
+    watchlists, results, activity, dismissed: {},
     status: { lastScanAt: now - 3 * 60 * 1000, checked: 214, errors: [] },
   };
   const pick = (keys) =>

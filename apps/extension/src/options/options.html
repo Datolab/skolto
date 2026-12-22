@@ -26,6 +26,16 @@
       <div id="watchlists"></div>
     </section>
 
+    <section id="home-base">
+      <h2 id="home-base-title">Home base</h2>
+      <p class="hint">Where your replies go: the questions skolto found in the last 14 days, and how many you opened and marked answered with ✓. This stays in your browser.</p>
+      <table aria-labelledby="home-base-title" hidden>
+        <thead><tr><th scope="col">Subreddit</th><th scope="col">Found</th><th scope="col">Opened</th><th scope="col">Answered</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="home-base-empty" hidden>Nothing to compare yet. Add subreddits to a watchlist, save, and let a scan run.</p>
+    </section>
+
     <section id="diag">
       <h2>Diagnostics</h2>
       <p class="hint">Fetches one subreddit page the same way a scan does and reports what skolto can read. Read-only.</p>
@@ -52,8 +62,9 @@
           <button class="del" title="Delete">Delete</button>
         </div>
         <label>Subreddits (comma-separated) <input data-k="subreddits" placeholder="webdev, learnprogramming, r/moodle"></label>
-        <div class="grid">
+        <div class="grid four">
           <label>Time window (hours) <input type="number" data-k="windowHours" min="1" max="168"></label>
+          <label title="Skip fresh posts and list only those still unanswered after this long. 0 lists them right away.">Waiting at least (hours) <input type="number" data-k="minAgeHours" min="0" max="167" step="any"></label>
           <label>Max real replies <input type="number" data-k="maxReplies" min="0" max="50"></label>
           <label>Min score <input type="number" data-k="minScore"></label>
         </div>

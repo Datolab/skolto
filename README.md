@@ -25,13 +25,16 @@ right from your browser toolbar.
 
 ## ✨ What it does
 
-- 🎯 **Watchlists of subreddits**, each with its own filters: time window, minimum score, keywords
-  to include or exclude, flairs, and questions only.
+- 🎯 **Watchlists of subreddits**, each with its own filters: time window, minimum wait, minimum
+  score, keywords to include or exclude, flairs, and questions only. Set a wait to find questions that
+  have gone unanswered for hours, for example in a community you moderate.
 - 🧹 **Finds posts that are actually unanswered.** Replies from OP, AutoModerator, deleted users and
   stickied mod notices don't count. Raise **Max real replies** to find posts that are barely
   answered.
 - ⏰ **Scans in the background** on a schedule (every 30 min by default) and shows the number of
   matches on the toolbar badge.
+- 🏠 **Shows where your replies go.** Home base, in the settings, counts the questions found, opened
+  and answered in each subreddit over 14 days, so you can keep the ones worth your time.
 - 🐢 **Gentle with Reddit.** Requests are serialized, jittered, back off on 429, and stop when a
   block page appears.
 - 🔒 **Nothing leaves your browser.** No account and no server. Results stay in `chrome.storage.local`.

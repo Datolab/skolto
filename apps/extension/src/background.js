@@ -3,7 +3,8 @@ import { setActivityHook, fetchNew, fetchComments, fetchHTML, setMinDelay } from
 import { parsePosts, parseComments, findMorePostsPath, buildMorePostsPath, findCommentLoaderPath, buildCommentsPath } from './lib/html.js';
 import { getState, ensureDefaults } from './lib/storage.js';
 import { badgeFor, unseenVersionAfter } from './lib/whats-new.js';
-import { newCount, migrateSeen } from './lib/post-state.js';
+import { newCount, migrateSeen, keepMarks } from './lib/post-state.js';
+import { logFound, pruneActivity } from './lib/activity.js';
 
 const ALARM = 'skolto-scan';
 const LEGACY_ALARMS = ['threadscout-scan'];
@@ -46,7 +47,7 @@ function toResult(post, wl, realReplies, existing) {
 async function scanAll() {
   const state = await getState();
   const { settings, watchlists, dismissed } = state;
-  const results = { ...state.results };
+  let results = { ...state.results };
   setMinDelay(settings.minDelayMs);
 
   const nowSec = Date.now() / 1000;
@@ -58,6 +59,13 @@ async function scanAll() {
   // dies keeps what it found).
   const running = () => ({ ...state.status, running: true, startedAt, heartbeatAt: Date.now() });
   await chrome.storage.local.set({ status: running() });
+  // The popup can mark or dismiss posts while a scan runs, so each save starts from what is stored now.
+  const save = async status => {
+    const saved = await getState();
+    results = keepMarks(results, saved);
+    const activity = pruneActivity(logFound(saved.activity, results), Date.now());
+    await chrome.storage.local.set({ results, activity, status });
+  };
   setActivityHook(() => chrome.storage.local.set({ status: running() }));
 
   try {
@@ -107,29 +115,29 @@ async function scanAll() {
             if (!existing.watchlists.length) delete results[post.id];
           }
         }
-        await chrome.storage.local.set({ results, status: running() });
+        await save(running());
       }
     }
   } finally {
     setActivityHook(null);
   }
 
-  // Prune old results and dismissed entries.
+  // Prune old results, and old dismissals once the results are saved.
   const cutoff = nowSec - settings.retentionHours * 3600;
   for (const [id, r] of Object.entries(results)) if (r.created_utc < cutoff) delete results[id];
-  const dismissedPruned = Object.fromEntries(
-    Object.entries(dismissed).filter(([, ts]) => ts > Date.now() - 7 * 864e5)
-  );
 
   const status = {
     running: false,
     lastScanAt: Date.now(),
     durationMs: Date.now() - startedAt,
     checked,
-    matches: Object.keys(results).length,
     errors: errors.slice(0, 10)
   };
-  await chrome.storage.local.set({ results, dismissed: dismissedPruned, status });
+  await save(status);
+  const dismissedPruned = Object.fromEntries(
+    Object.entries((await getState()).dismissed).filter(([, ts]) => ts > Date.now() - 7 * 864e5)
+  );
+  await chrome.storage.local.set({ dismissed: dismissedPruned });
   await updateBadge(results);
   return status;
 }

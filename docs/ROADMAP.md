@@ -3,11 +3,12 @@
 What is done, what is next, and the track of every fix. `CHANGELOG.md` lists every release; this page
 adds the reason behind each fix and what is still open.
 
-## Status (2026-12-11)
+## Status (2026-12-13)
 
-Latest release: **0.4.8** (tag `v0.4.8`, cut by the Release workflow on 2026-12-10), approved and
-published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03, 0.4.4 on 2026-12-02,
-0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on 2026-11-30.
+Latest release: **0.5.0** (tag `v0.5.0`, cut by the Release workflow on 2026-12-13), uploaded to the
+Chrome Web Store and pending review. 0.4.8 was published on 2026-12-11, 0.4.7 on 2026-12-10, 0.4.6 on
+2026-12-03, 0.4.4 on 2026-12-02, 0.4.2 on 2026-12-01, and 0.4.0, submitted by hand, was approved on
+2026-11-30.
 
 ### ✅ Completed
 
@@ -22,6 +23,9 @@ published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03,
 - **Privacy policy on the session** (2026-12-03): says that scans send the reader's reddit.com cookies to Reddit, so Reddit sees their signed-in account
 - **Hardened workflows** (2026-12-03): every GitHub Action is pinned by commit SHA, and `inputs.bump` and the PR commit SHAs reach the shell through `env`
 - **Dependency updates** (2026-12-03): dev tooling updated, `release-it`, `commitlint` and `eslint` each moved up a major, taking `pnpm audit` from 23 advisories to none. A local release run in a throwaway clone produced the same changelog format
+- **New, opened and answered posts** (0.5.0): a post stays new, with its orange bar and a place in the toolbar count, until it is clicked; then it is opened, and a ✓ button marks it answered. Opening the popup no longer clears them.
+- **Home base report** (built 2026-12-22, not released): the settings page counts, per subreddit, the questions found, opened and answered over 14 days, and suggests dropping one that had a fair try (10 days, 5 questions) and got no answers. It has its own log because an answered post leaves the results at the next scan
+- **Minimum wait** (built 2026-12-22, not released): a watchlist can list only posts still unanswered after a number of hours, for people who look after a community, such as moderators, and want nobody ignored. Mod queue, reports, removals and bans stay out: Reddit has tools for them, and skolto only reads
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
@@ -33,7 +37,7 @@ published on 2026-12-11. 0.4.7 was published on 2026-12-10, 0.4.6 on 2026-12-03,
 
 Not planned. Build only once users ask for it.
 
-- Nothing parked yet.
+- **Reply outcomes in the home base report**: about 48 hours after a post is marked answered, recheck it once for your reply's score and any responses. Opt-in, with the Reddit username typed in by the user. It adds requests, so it comes after scanning in slices, and it needs the privacy policy and store disclosures updated.
 
 ## Update notifications
 
@@ -52,6 +56,7 @@ changelog come from commit titles; this table keeps the reason.
 
 | Date | Fix | Why it mattered | Commit | Release |
 |---|---|---|---|---|
+| 2026-12-22 | Keep marks and dismissals made during a scan | A scan wrote back the results it had read at its start, so a post opened, marked answered or dismissed while it ran went back to how it was. Found while building the home base report | `3db4bc9` | not released |
 | 2026-12-10 | Treat an empty subreddit as empty, and name a private one | Reddit's empty-community page says "This community doesn't have any posts yet"; the scan only recognised "no posts" or "be the first", so an empty subreddit showed `Couldn't find posts… Reddit may have changed its HTML`. A private community, which Reddit shows with no posts and a membership gate, got the same message. Both found by saving real pages as fixtures | `2ec430d` | 0.4.8 |
 | 2026-12-05 | Keep scans alive and detect dead ones by heartbeat | Chrome stops an idle service worker after about 30 s and a scan wrote to storage only at its start and end, so a scan longer than that could be stopped, leave `running: true` and save nothing. The popup then showed `Scanning…` for up to ten minutes. Scans now report in before every request, save each subreddit as it finishes, and count as dead after three quiet minutes; the popup rechecks on a timer. From a written analysis of "scanning stuck again"; the worker stop itself was not reproduced in a browser | `a2b5c21` | 0.4.7 |
 | 2026-12-05 | Stop a frozen reddit.com tab from hanging the scan | The fallback that replays a refused request inside a reddit.com tab had no deadline, so a frozen or discarded tab left the scan waiting for ever and the popup on `Scanning…`. Reported as "scanning stuck again" | `bda297a` | 0.4.7 |

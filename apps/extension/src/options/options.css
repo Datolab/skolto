@@ -7,6 +7,7 @@ section { margin-bottom: 24px; }
 .row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 .row h2 { margin-right: auto; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+.grid.four { grid-template-columns: repeat(4, 1fr); }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; opacity: .9; }
 label.inline { flex-direction: row; align-items: center; gap: 6px; }
 input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
@@ -25,3 +26,8 @@ textarea { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1
 h1 small { font-size: 14px; font-weight: 400; opacity: .6; margin-left: 6px; }
 .credit { margin-left: auto; font-size: 12px; opacity: .7; }
 .credit a { color: inherit; }
+#home-base table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#home-base th, #home-base td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+#home-base th:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
+#home-base thead th { font-size: 12px; }
+#home-base small { display: block; font-size: 12px; opacity: .75; }

@@ -46,3 +46,8 @@ test('the site build serves the policy at /privacy/ and links to it from the hom
   assert.ok(fs.existsSync(path.join(dist, 'privacy/index.html')), 'privacy/index.html is missing');
   assert.match(fs.readFileSync(path.join(dist, 'index.html'), 'utf8'), /href="\/privacy\/"/);
 });
+
+test('the policy says how long the home base activity log is kept and what it holds', () => {
+  assert.match(text, /which posts you opened or marked answered/i);
+  assert.match(text, /14 days/);
+});

@@ -27,8 +27,8 @@ subreddits you choose and finds the questions from the last 24 hours that nobody
 so you can be the first reply.
 
 🎯 Watchlists that fit what you know
-Group subreddits into watchlists, each with its own filters: how far back to look, minimum score,
-keywords to include or exclude, flairs, and questions only.
+Group subreddits into watchlists, each with its own filters: how far back to look, how long a
+question has waited, minimum score, keywords to include or exclude, flairs, and questions only.
 
 🧹 Unanswered means unanswered
 Replies from the poster, AutoModerator, deleted accounts and pinned mod notices don't count. Want
@@ -63,8 +63,9 @@ Find recent unanswered questions in the subreddits the user chooses, and list th
 reply.
 
 **Permission justifications:**
-- `storage`: Saves the user's watchlists, settings, the current results, and the posts they
-  dismissed.
+- `storage`: Saves the user's watchlists, settings, the current results, the posts they dismissed,
+  and a 14-day log of which found posts they opened or marked answered, shown to them as a
+  per-subreddit report. The log never leaves the browser.
 - `alarms`: Runs the scan in the background on the schedule the user sets (every 30 minutes by
   default).
 - `scripting`: If Reddit refuses a request from the background script, skolto repeats the same page

@@ -48,6 +48,7 @@ export function basicMatch(post, wl, nowSec = Date.now() / 1000) {
 
   const ageSec = nowSec - post.created_utc;
   if (ageSec > wl.windowHours * 3600 || ageSec < 0) return false;
+  if (ageSec < (wl.minAgeHours ?? 0) * 3600) return false;
   if ((post.score ?? 0) < (wl.minScore ?? 0)) return false;
 
   // With deep check on, allow some slack: bot/OP/removed comments inflate num_comments.
@@ -61,6 +62,13 @@ export function basicMatch(post, wl, nowSec = Date.now() / 1000) {
 
   const text = `${post.title}\n${post.selftext || ''}`;
   return matchesKeywords(text, parseTerms(wl.include), parseTerms(wl.exclude));
+}
+
+/** Why a watchlist's wait can never match a post, or '' when it can. */
+export function waitProblem({ minAgeHours, windowHours }, retentionHours) {
+  if (minAgeHours >= windowHours) return `This must be less than Time window (${windowHours} hours), or nothing will match.`;
+  if (minAgeHours >= retentionHours) return `This must be less than Keep results for (${retentionHours} hours), or matches will be deleted right away.`;
+  return '';
 }
 
 /**
