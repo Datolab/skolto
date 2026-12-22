@@ -27,8 +27,8 @@ subreddits you choose and finds the questions from the last 24 hours that nobody
 so you can be the first reply.
 
 🎯 Watchlists that fit what you know
-Group subreddits into watchlists, each with its own filters: how far back to look, minimum score,
-keywords to include or exclude, flairs, and questions only.
+Group subreddits into watchlists, each with its own filters: how far back to look, how long a
+question has waited, minimum score, keywords to include or exclude, flairs, and questions only.
 
 🧹 Unanswered means unanswered
 Replies from the poster, AutoModerator, deleted accounts and pinned mod notices don't count. Want

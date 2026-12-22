@@ -1,5 +1,5 @@
 import { getState, newWatchlist } from '../lib/storage.js';
-import { normalizeSub } from '../lib/filters.js';
+import { normalizeSub, waitProblem } from '../lib/filters.js';
 import { homeBase } from '../lib/activity.js';
 
 const $ = s => document.querySelector(s);
@@ -48,8 +48,24 @@ function collect() {
       else wl[k] = input.value.trim();
     }
     wl.windowHours = Math.min(168, Math.max(1, wl.windowHours || 24));
+    wl.minAgeHours = Math.max(0, wl.minAgeHours);
     return wl;
   });
+}
+
+/** Points at the first watchlist whose wait can never match, using the browser's own field message. */
+function waitsAreValid(retentionHours) {
+  for (const wl of watchlists) {
+    const input = document.querySelector(`fieldset.wl[data-id="${CSS.escape(wl.id)}"] [data-k="minAgeHours"]`);
+    const problem = waitProblem(wl, retentionHours);
+    input.setCustomValidity(problem);
+    if (problem) {
+      $('#saved').textContent = '';
+      input.reportValidity();
+      return false;
+    }
+  }
+  return true;
 }
 
 async function renderHomeBase() {
@@ -96,6 +112,7 @@ $('#save').onclick = async () => {
   settings.intervalMin = Math.max(5, settings.intervalMin || 30);
   settings.minDelayMs = Math.max(1000, settings.minDelayMs || 2500);
   settings.retentionHours = Math.max(1, settings.retentionHours || 72);
+  if (!waitsAreValid(settings.retentionHours)) return;
   await chrome.storage.local.set({ settings, watchlists });
   $('#saved').textContent = 'Saved ✓';
   setTimeout(() => ($('#saved').textContent = ''), 2000);

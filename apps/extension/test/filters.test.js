@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isQuestion, parseTerms, matchesKeywords, basicMatch, countRealReplies, normalizeSub } from '../src/lib/filters.js';
+import { isQuestion, parseTerms, matchesKeywords, basicMatch, countRealReplies, normalizeSub, waitProblem } from '../src/lib/filters.js';
 
 const now = 1_800_000_000;
 const wl = { windowHours: 24, maxReplies: 0, deepCheck: true, minScore: 0, questionsOnly: true, include: '', exclude: '', flairs: '' };
@@ -47,4 +47,23 @@ test('countRealReplies ignores OP, bots, removed, mod stickies', () => {
 test('normalizeSub', () => {
   assert.equal(normalizeSub(' r/webdev/ '), 'webdev');
   assert.equal(normalizeSub('/r/Moodle'), 'Moodle');
+});
+
+test('a watchlist can hold a question back until it has waited long enough', () => {
+  const patient = { ...wl, minAgeHours: 6 };
+  assert.ok(!basicMatch(post({ created_utc: now - 5 * 3600 }), patient, now), 'still fresh');
+  assert.ok(basicMatch(post({ created_utc: now - 6 * 3600 }), patient, now), 'waited long enough');
+  assert.ok(!basicMatch(post({ created_utc: now - 25 * 3600 }), patient, now), 'past the time window');
+});
+
+test('a watchlist saved before the wait existed still matches fresh questions', () => {
+  assert.ok(!('minAgeHours' in wl));
+  assert.ok(basicMatch(post({ created_utc: now - 60 }), wl, now));
+});
+
+test('a wait that would never match anything is explained, naming the setting to change', () => {
+  assert.equal(waitProblem({ minAgeHours: 6, windowHours: 24 }, 72), '');
+  assert.equal(waitProblem({ minAgeHours: 0, windowHours: 1 }, 1), '');
+  assert.match(waitProblem({ minAgeHours: 24, windowHours: 24 }, 72), /Time window \(24 hours\)/);
+  assert.match(waitProblem({ minAgeHours: 80, windowHours: 96 }, 72), /Keep results for \(72 hours\)/);
 });

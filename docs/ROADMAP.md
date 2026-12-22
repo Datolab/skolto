@@ -25,6 +25,7 @@ Chrome Web Store and pending review. 0.4.8 was published on 2026-12-11, 0.4.7 on
 - **Dependency updates** (2026-12-03): dev tooling updated, `release-it`, `commitlint` and `eslint` each moved up a major, taking `pnpm audit` from 23 advisories to none. A local release run in a throwaway clone produced the same changelog format
 - **New, opened and answered posts** (0.5.0): a post stays new, with its orange bar and a place in the toolbar count, until it is clicked; then it is opened, and a ✓ button marks it answered. Opening the popup no longer clears them.
 - **Home base report** (built 2026-12-22, not released): the settings page counts, per subreddit, the questions found, opened and answered over 14 days, and suggests dropping one that had a fair try (10 days, 5 questions) and got no answers. It has its own log because an answered post leaves the results at the next scan
+- **Minimum wait** (built 2026-12-22, not released): a watchlist can list only posts still unanswered after a number of hours, for people who look after a community, such as moderators, and want nobody ignored. Mod queue, reports, removals and bans stay out: Reddit has tools for them, and skolto only reads
 - **Promo videos** (landscape and vertical) and the Datolab LLC YouTube banner ([PROMO_VIDEO.md](PROMO_VIDEO.md))
 
 ### 🚧 Next
