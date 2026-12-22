@@ -25,8 +25,9 @@ right from your browser toolbar.
 
 ## ✨ What it does
 
-- 🎯 **Watchlists of subreddits**, each with its own filters: time window, minimum score, keywords
-  to include or exclude, flairs, and questions only.
+- 🎯 **Watchlists of subreddits**, each with its own filters: time window, minimum wait, minimum
+  score, keywords to include or exclude, flairs, and questions only. Set a wait to find questions that
+  have gone unanswered for hours, for example in a community you moderate.
 - 🧹 **Finds posts that are actually unanswered.** Replies from OP, AutoModerator, deleted users and
   stickied mod notices don't count. Raise **Max real replies** to find posts that are barely
   answered.

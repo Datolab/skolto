@@ -62,8 +62,9 @@
           <button class="del" title="Delete">Delete</button>
         </div>
         <label>Subreddits (comma-separated) <input data-k="subreddits" placeholder="webdev, learnprogramming, r/moodle"></label>
-        <div class="grid">
+        <div class="grid four">
           <label>Time window (hours) <input type="number" data-k="windowHours" min="1" max="168"></label>
+          <label title="Skip fresh posts and list only those still unanswered after this long. 0 lists them right away.">Waiting at least (hours) <input type="number" data-k="minAgeHours" min="0" max="167" step="any"></label>
           <label>Max real replies <input type="number" data-k="maxReplies" min="0" max="50"></label>
           <label>Min score <input type="number" data-k="minScore"></label>
         </div>

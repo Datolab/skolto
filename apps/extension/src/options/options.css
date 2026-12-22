@@ -7,6 +7,7 @@ section { margin-bottom: 24px; }
 .row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 .row h2 { margin-right: auto; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+.grid.four { grid-template-columns: repeat(4, 1fr); }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; opacity: .9; }
 label.inline { flex-direction: row; align-items: center; gap: 6px; }
 input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
