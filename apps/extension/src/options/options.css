@@ -25,3 +25,8 @@ textarea { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1
 h1 small { font-size: 14px; font-weight: 400; opacity: .6; margin-left: 6px; }
 .credit { margin-left: auto; font-size: 12px; opacity: .7; }
 .credit a { color: inherit; }
+#home-base table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#home-base th, #home-base td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+#home-base th:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; }
+#home-base thead th { font-size: 12px; }
+#home-base small { display: block; font-size: 12px; opacity: .75; }

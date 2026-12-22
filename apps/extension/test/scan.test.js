@@ -89,3 +89,16 @@ test('a mark or a dismissal made while a scan runs survives it', async () => {
   assert.ok(!('bbb1' in store.results), 'the dismissed post came back');
   assert.ok('bbb1' in store.dismissed, 'the dismissal was lost');
 });
+
+test('an answered post stays in the activity log after it leaves the results', async () => {
+  store.activity.aaa1 = { ...store.activity.aaa1, answeredAt: 555 };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const r = await realFetch(url);
+    return { ...r, text: async () => (await r.text()).replaceAll('comment-count="0"', 'comment-count="1"') };
+  };
+  try { await scan(); } finally { globalThis.fetch = realFetch; }
+  assert.ok(!('aaa1' in store.results));
+  assert.equal(store.activity.aaa1.answeredAt, 555);
+  assert.equal(store.activity.aaa1.sub, 'x');
+});

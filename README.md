@@ -32,6 +32,8 @@ right from your browser toolbar.
   answered.
 - ⏰ **Scans in the background** on a schedule (every 30 min by default) and shows the number of
   matches on the toolbar badge.
+- 🏠 **Shows where your replies go.** Home base, in the settings, counts the questions found, opened
+  and answered in each subreddit over 14 days, so you can keep the ones worth your time.
 - 🐢 **Gentle with Reddit.** Requests are serialized, jittered, back off on 429, and stop when a
   block page appears.
 - 🔒 **Nothing leaves your browser.** No account and no server. Results stay in `chrome.storage.local`.

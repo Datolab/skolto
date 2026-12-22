@@ -4,6 +4,7 @@ import { parsePosts, parseComments, findMorePostsPath, buildMorePostsPath, findC
 import { getState, ensureDefaults } from './lib/storage.js';
 import { badgeFor, unseenVersionAfter } from './lib/whats-new.js';
 import { newCount, migrateSeen, keepMarks } from './lib/post-state.js';
+import { logFound, pruneActivity } from './lib/activity.js';
 
 const ALARM = 'skolto-scan';
 const LEGACY_ALARMS = ['threadscout-scan'];
@@ -62,7 +63,8 @@ async function scanAll() {
   const save = async status => {
     const saved = await getState();
     results = keepMarks(results, saved);
-    await chrome.storage.local.set({ results, status });
+    const activity = pruneActivity(logFound(saved.activity, results), Date.now());
+    await chrome.storage.local.set({ results, activity, status });
   };
   setActivityHook(() => chrome.storage.local.set({ status: running() }));
 

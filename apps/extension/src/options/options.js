@@ -1,5 +1,6 @@
 import { getState, newWatchlist } from '../lib/storage.js';
 import { normalizeSub } from '../lib/filters.js';
+import { homeBase } from '../lib/activity.js';
 
 const $ = s => document.querySelector(s);
 const SETTINGS_KEYS = ['intervalMin', 'minDelayMs', 'retentionHours'];
@@ -49,6 +50,31 @@ function collect() {
     wl.windowHours = Math.min(168, Math.max(1, wl.windowHours || 24));
     return wl;
   });
+}
+
+async function renderHomeBase() {
+  const { activity, watchlists: saved } = await getState();
+  const watched = saved.filter(w => w.enabled).flatMap(w => w.subreddits.map(normalizeSub)).filter(Boolean);
+  const rows = homeBase(activity, watched, Date.now());
+  $('#home-base tbody').replaceChildren(...rows.map(r => {
+    const tr = document.createElement('tr');
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.append(`r/${r.sub}`);
+    if (r.considerDropping) {
+      const note = document.createElement('small');
+      note.textContent = 'No answers yet. Consider dropping it.';
+      name.append(note);
+    }
+    tr.append(name, ...[r.found, r.opened, r.answered].map(n => {
+      const td = document.createElement('td');
+      td.textContent = n;
+      return td;
+    }));
+    return tr;
+  }));
+  $('#home-base table').hidden = rows.length === 0;
+  $('#home-base-empty').hidden = rows.length > 0;
 }
 
 async function load() {
@@ -150,4 +176,9 @@ $('#diag-dl').onclick = () => {
   if (diag.postHtml) save(`skolto-${diag.sub}-post.html`, diag.postHtml);
 };
 
+chrome.storage.onChanged.addListener(changes => {
+  if (changes.activity || changes.watchlists) renderHomeBase();
+});
+
 load();
+renderHomeBase();
